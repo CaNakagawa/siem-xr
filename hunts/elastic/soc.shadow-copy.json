@@ -1,0 +1,100 @@
+{
+  "id": "soc.shadow-copy",
+  "title": "Shadow copy deletion",
+  "tactics": [
+    "impact"
+  ],
+  "techniques": [
+    "T1490"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "user.name"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "process.name"
+      ],
+      "label": "Process",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.parent.name"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.command_line"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "process"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "*vssadmin*delete*shadows*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "*wmic*shadowcopy*delete*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "*wbadmin*delete*catalog*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "*bcdedit*recoveryenabled*no*",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

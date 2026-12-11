@@ -1,0 +1,72 @@
+{
+  "id": "user.processes",
+  "title": "Processes started",
+  "indicator": "user",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "process.name"
+      ],
+      "label": "Process",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.parent.name"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.command_line"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "process"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "user.name": {
+                    "value": "$user$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "user.name": {
+                    "value": "$user:short$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

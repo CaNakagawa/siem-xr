@@ -1,0 +1,168 @@
+{
+  "id": "soc.lateral-movement",
+  "title": "Lateral movement (SMB, RPC, RDP, WinRM, SSH)",
+  "tactics": [
+    "lateral-movement"
+  ],
+  "techniques": [
+    "T1021"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "source.ip"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "destination.ip"
+      ],
+      "label": "Destination",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "destination.port"
+      ],
+      "label": "Port"
+    },
+    {
+      "field": [
+        "process.name"
+      ],
+      "label": "Process",
+      "type": "process"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "network"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "destination.port": {
+                    "value": "22",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "destination.port": {
+                    "value": "135",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "destination.port": {
+                    "value": "139",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "destination.port": {
+                    "value": "445",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "destination.port": {
+                    "value": "3389",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "destination.port": {
+                    "value": "5985",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "destination.port": {
+                    "value": "5986",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "destination.ip": "10.0.0.0/8"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "172.16.0.0/12"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "192.168.0.0/16"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "source.ip": "10.0.0.0/8"
+                }
+              },
+              {
+                "term": {
+                  "source.ip": "172.16.0.0/12"
+                }
+              },
+              {
+                "term": {
+                  "source.ip": "192.168.0.0/16"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

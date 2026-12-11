@@ -1,0 +1,119 @@
+{
+  "id": "user.hosts",
+  "title": "Hosts used",
+  "indicator": "user",
+  "columns": [
+    {
+      "field": "host",
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": "count",
+      "label": "Events"
+    },
+    {
+      "field": "first",
+      "label": "First seen"
+    },
+    {
+      "field": "last",
+      "label": "Last seen"
+    }
+  ],
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "event.category": "authentication"
+                }
+              },
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "term": {
+                        "user.name": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "user.name": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "term": {
+                  "event.category": "process"
+                }
+              },
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "term": {
+                        "user.name": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "user.name": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  },
+  "aggs": {
+    "host": {
+      "terms": {
+        "field": "host.name",
+        "size": 200
+      },
+      "aggs": {
+        "first": {
+          "min": {
+            "field": "@timestamp"
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

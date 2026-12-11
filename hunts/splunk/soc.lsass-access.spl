@@ -1,0 +1,7 @@
+# id: soc.lsass-access
+# title: Credential dumping (LSASS)
+# tactics: credential-access
+# techniques: T1003.001
+# columns: _time Time | host:host Host | user:user User | process:process Process | parent:process Parent | command_line Command line
+$base:processes$ (CommandLine="*comsvcs*minidump*" OR command_line="*comsvcs*minidump*" OR CommandLine="*procdump*lsass*" OR command_line="*procdump*lsass*" OR CommandLine="*sekurlsa*" OR command_line="*sekurlsa*" OR CommandLine="*lsass.dmp*" OR command_line="*lsass.dmp*")
+| eval host=coalesce(dvc, Computer, host), user=coalesce(user, User), process=coalesce(process_name, Image, New_Process_Name), parent=coalesce(parent_process_name, ParentImage, Creator_Process_Name), command_line=coalesce(command_line, CommandLine, Process_Command_Line)

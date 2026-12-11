@@ -1,0 +1,85 @@
+{
+  "steps": [
+    {
+      "eval": "(async()=>{const {CardWall}=await import('/src/scene/cards.js');const update=CardWall.prototype.update;CardWall.prototype.update=function(dt,t){window.qaWall=this;update.call(this,dt,t)};})()"
+    },
+    {
+      "until": "!!window.qaWall"
+    },
+    {
+      "eval": "(()=>{const wall=window.qaWall,mesh=[...wall.meshes.values()][1];wall.effects.play(mesh,'escalated',false, undefined);wall.effects.age=.32;wall.effects.update(0,1,true);wall.effects.update=()=>{}})()"
+    },
+    {
+      "screenshot": "escalated"
+    },
+    {
+      "eval": "delete qaWall.effects.update;qaWall.effects.root.visible=false"
+    },
+    {
+      "eval": "(()=>{const wall=window.qaWall,mesh=[...wall.meshes.values()][1];wall.effects.play(mesh,'escalated',true, undefined);wall.effects.age=.32;wall.effects.update(0,1,true);wall.effects.update=()=>{}})()"
+    },
+    {
+      "screenshot": "undo-escalated"
+    },
+    {
+      "eval": "delete qaWall.effects.update;qaWall.effects.root.visible=false"
+    },
+    {
+      "eval": "(()=>{const wall=window.qaWall,mesh=[...wall.meshes.values()][1];wall.effects.play(mesh,'acknowledged',false, undefined);wall.effects.age=.32;wall.effects.update(0,1,true);wall.effects.update=()=>{}})()"
+    },
+    {
+      "screenshot": "acknowledged"
+    },
+    {
+      "eval": "delete qaWall.effects.update;qaWall.effects.root.visible=false"
+    },
+    {
+      "eval": "(()=>{const wall=window.qaWall,mesh=[...wall.meshes.values()][1];wall.effects.play(mesh,'acknowledged',true, undefined);wall.effects.age=.32;wall.effects.update(0,1,true);wall.effects.update=()=>{}})()"
+    },
+    {
+      "screenshot": "undo-acknowledged"
+    },
+    {
+      "eval": "delete qaWall.effects.update;qaWall.effects.root.visible=false"
+    },
+    {
+      "eval": "(()=>{const wall=window.qaWall,mesh=[...wall.meshes.values()][1];wall.effects.play(mesh,'closed',false, undefined);wall.effects.age=.32;wall.effects.update(0,1,true);wall.effects.update=()=>{}})()"
+    },
+    {
+      "screenshot": "closed"
+    },
+    {
+      "eval": "delete qaWall.effects.update;qaWall.effects.root.visible=false"
+    },
+    {
+      "eval": "(()=>{const wall=window.qaWall,mesh=[...wall.meshes.values()][1];wall.effects.play(mesh,'closed',true, undefined);wall.effects.age=.32;wall.effects.update(0,1,true);wall.effects.update=()=>{}})()"
+    },
+    {
+      "screenshot": "undo-closed"
+    },
+    {
+      "eval": "delete qaWall.effects.update;qaWall.effects.root.visible=false"
+    },
+    {
+      "eval": "(()=>{const wall=window.qaWall,mesh=[...wall.meshes.values()][1];wall.effects.play(mesh,'throw',false, mesh.position.clone().set(.4,.5,0));wall.effects.age=.32;wall.effects.update(0,1,true);wall.effects.update=()=>{}})()"
+    },
+    {
+      "screenshot": "throw"
+    },
+    {
+      "eval": "delete qaWall.effects.update;qaWall.effects.root.visible=false"
+    },
+    {
+      "eval": "(()=>{const w=qaWall,m=[...w.meshes.values()][2];w.spawn(m,2);m.userData.grow.cancel();m.userData.scan=.32})()"
+    },
+    {
+      "screenshot": "arrival"
+    },
+    {
+      "eval": "qaWall.setAlerts([...qaWall.all,...qaWall.all.map(a=>({...a,id:a.id+'-2'})),...qaWall.all.map(a=>({...a,id:a.id+'-3'}))]);qaWall.setPage(1);qaWall.group.userData.tween.cancel();qaWall.group.position.x=.075"
+    },
+    {
+      "screenshot": "page"
+    }
+  ]
+}

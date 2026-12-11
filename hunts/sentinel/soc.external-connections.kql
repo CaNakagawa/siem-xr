@@ -1,0 +1,12 @@
+// id: soc.external-connections
+// title: Connections to the internet
+// tactics: command-and-control
+// techniques: T1071
+// columns: dest_ip:ip Destination | domains:domain Domain | hosts:host Hosts | connections Connections | last Last
+let connections = union isfuzzy=true
+  (DeviceNetworkEvents | project time=TimeGenerated, host=DeviceName, src_ip=LocalIP, dest_ip=RemoteIP, dest_port=tostring(RemotePort), domain=RemoteUrl, process=InitiatingProcessFileName),
+  (CommonSecurityLog | project time=TimeGenerated, host=DeviceName, src_ip=SourceIP, dest_ip=DestinationIP, dest_port=tostring(DestinationPort), domain=DestinationHostName, process="");
+connections
+| where isnotempty(dest_ip) and not(ipv4_is_private(dest_ip)) and dest_ip !startswith "127."
+| summarize connections=count(), last=max(time), hosts=make_set(host, 5), domains=make_set(domain, 3) by dest_ip
+| order by connections desc

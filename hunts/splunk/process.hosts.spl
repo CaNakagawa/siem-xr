@@ -1,0 +1,8 @@
+# id: process.hosts
+# title: Hosts running it
+# indicator: process
+# columns: host:host Host | users:user Users | runs Runs | last Last seen
+$base:processes$ (process_name=$process$ OR Image=$process:endswith$ OR New_Process_Name=$process:endswith$)
+| eval host=coalesce(dvc, Computer, host), user=coalesce(user, User), process=coalesce(process_name, Image, New_Process_Name), parent=coalesce(parent_process_name, ParentImage, Creator_Process_Name), command_line=coalesce(command_line, CommandLine, Process_Command_Line)
+| stats values(user) AS users count AS runs max(_time) AS last by host
+| sort - runs

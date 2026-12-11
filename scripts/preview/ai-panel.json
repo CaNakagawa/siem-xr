@@ -1,0 +1,12 @@
+{
+  "steps": [
+    { "wait": 1800 },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.runMenu('ai');return {open:d.aiPanel.opened,status:d.aiPanel.status}})()", "report": true },
+    { "eval": "(()=>{const d=window.siemxrDebug;for(const k of 'what is T1003?')d.aiPanel.key(k);d.aiPanel.key('Enter');return d.aiPanel.answer})()", "report": true },
+    { "wait": 900 },
+    { "screenshot": "ai-panel" },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.runMenu('constellation');return !!d.graph.sphere})()", "report": true },
+    { "wait": 2000 },
+    { "screenshot": "ai-constellation" }
+  ]
+}

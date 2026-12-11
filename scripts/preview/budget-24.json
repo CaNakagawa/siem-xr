@@ -1,0 +1,31 @@
+{
+  "fixtureCount": 24,
+  "settings": {
+    "effects": "High",
+    "ring": true
+  },
+  "steps": [
+    {
+      "wait": 1200
+    },
+    {
+      "screenshot": "24-high"
+    },
+    {
+      "key": "m"
+    },
+    {
+      "key": "v"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "screenshot": "24-controls"
+    },
+    {
+      "report": "24 cards with controls",
+      "eval": "(()=>{const text=document.querySelector('#render-counters').textContent;const calls=Number(text.match(/(\\d+) calls/)[1]);if(calls>=150)throw Error('Exceeded 149 draw calls: '+calls);return text})()"
+    }
+  ]
+}

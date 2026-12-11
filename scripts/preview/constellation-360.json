@@ -1,0 +1,15 @@
+{
+  "steps": [
+    { "wait": 1800 },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.setSource('others');return {nodes:d.graph.nodeMeshes.size}})()", "report": true },
+    { "wait": 1200 },
+    { "screenshot": "graph-others" },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.setSource('all');d.toggleConstellation(true);return {sphere:!!d.graph.sphere,nodes:d.graph.nodeMeshes.size}})()", "report": true },
+    { "wait": 2400 },
+    { "screenshot": "constellation-360-front" },
+    { "eval": "(()=>{const d=window.siemxrDebug;const c=d.camera();c.rotation.y+=Math.PI*0.75;c.updateMatrixWorld();let behind=0;for(const m of d.graph.nodeMeshes.values()){const p=m.getWorldPosition(m.position.clone());if(p.z>0.3)behind++;}return {behind}})()", "report": true },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.toggleConstellation(false);return !!d.graph.sphere})()", "report": true },
+    { "wait": 2000 },
+    { "screenshot": "constellation-back" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "fixtureCount": 24,
+  "settings": {
+    "effects": "High"
+  },
+  "steps": [
+    {
+      "wait": 800
+    },
+    {
+      "eval": "new Promise(resolve=>{const samples=[];let previous=0;function frame(t){if(previous)samples.push(t-previous);previous=t;if(samples.length<45){requestAnimationFrame(frame);return}samples.sort((a,b)=>a-b);resolve({medianMs:samples[22],medianFps:1000/samples[22],counters:document.querySelector('#render-counters').textContent})}requestAnimationFrame(frame)})",
+      "report": "24-card steady sample"
+    },
+    {
+      "screenshot": "room-24"
+    }
+  ]
+}

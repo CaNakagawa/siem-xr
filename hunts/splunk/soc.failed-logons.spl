@@ -1,0 +1,12 @@
+# id: soc.failed-logons
+# title: Failed sign-ins (brute force, spraying)
+# tactics: credential-access
+# techniques: T1110
+# columns: src_ip:ip Source | user:user User | targets:host Target | failures Failures | first First | last Last
+$base:logons$ (EventCode=4625 OR action="failure" OR result="failure" OR outcome="failure")
+| eval host=coalesce(dest_host, dvc, Computer, ComputerName, host), user=coalesce(user, TargetUserName, mvindex(Account_Name, -1)), src_ip=coalesce(src_ip, src, IpAddress, Source_Network_Address), result=case(EventCode=4624, "success", EventCode=4625, "failure", true(), coalesce(action, result, outcome)), logon_type=coalesce(logon_type, LogonType, Logon_Type)
+| where result="failure"
+| fillnull value="-" src_ip user
+| stats count AS failures min(_time) AS first max(_time) AS last values(host) AS targets by src_ip user
+| where failures >= 2
+| sort - failures

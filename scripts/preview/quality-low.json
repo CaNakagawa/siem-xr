@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "effects": "Low"
+  },
+  "steps": [
+    {
+      "wait": 750
+    },
+    {
+      "screenshot": "quality-low"
+    }
+  ]
+}

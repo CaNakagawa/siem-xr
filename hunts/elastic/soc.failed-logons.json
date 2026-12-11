@@ -1,0 +1,100 @@
+{
+  "id": "soc.failed-logons",
+  "title": "Failed sign-ins (brute force, spraying)",
+  "tactics": [
+    "credential-access"
+  ],
+  "techniques": [
+    "T1110"
+  ],
+  "columns": [
+    {
+      "field": [
+        "sources",
+        "sources2"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "users",
+        "users2",
+        "users3"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": "target",
+      "label": "Target",
+      "type": "host"
+    },
+    {
+      "field": "count",
+      "label": "Failures"
+    },
+    {
+      "field": "first",
+      "label": "First"
+    },
+    {
+      "field": "last",
+      "label": "Last"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "authentication"
+          }
+        },
+        {
+          "term": {
+            "event.outcome": "failure"
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "target": {
+      "terms": {
+        "field": "host.name",
+        "size": 100
+      },
+      "aggs": {
+        "sources": {
+          "terms": {
+            "field": "source.ip",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "users": {
+          "terms": {
+            "field": "user.name",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "first": {
+          "min": {
+            "field": "@timestamp"
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

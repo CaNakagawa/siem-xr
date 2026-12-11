@@ -1,0 +1,77 @@
+{
+  "id": "host.device",
+  "title": "Device profile (Wazuh agent)",
+  "indicator": "host",
+  "columns": [
+    {
+      "field": "host",
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": "ip",
+      "label": "Address",
+      "type": "ip"
+    },
+    {
+      "field": "agent",
+      "label": "Wazuh agent"
+    },
+    {
+      "field": "count",
+      "label": "Events"
+    },
+    {
+      "field": "last",
+      "label": "Last seen"
+    }
+  ],
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "term": {
+            "agent.name": {
+              "value": "$host$",
+              "case_insensitive": true
+            }
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  },
+  "aggs": {
+    "host": {
+      "terms": {
+        "field": "agent.name",
+        "size": 200
+      },
+      "aggs": {
+        "ip": {
+          "terms": {
+            "field": "agent.ip",
+            "size": 3
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "agent": {
+          "terms": {
+            "field": "agent.id",
+            "size": 1
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

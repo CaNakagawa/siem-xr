@@ -1,0 +1,39 @@
+# Example playbook: shipped with SIEM XR to show the format (docs/PLAYBOOKS.md).
+id: soc.encoded-powershell
+title: Encoded PowerShell
+version: 1
+description: PowerShell started with an encoded command. Find who ran it, from what, and what it did next.
+author: SIEM XR example
+triggers:
+  rules: [encoded powershell, powershell -enc, suspicious powershell]
+  techniques: [T1059.001, T1027]
+  hunts: [soc.encoded-powershell]
+steps:
+  - id: processes
+    hunt: host.processes
+    title: Processes on the host around the alert
+    help: Decode the command (the alert or the process row) and note the parent process.
+  - id: parent
+    ask: What started PowerShell?
+    options:
+      - { label: Office or a browser, next: connections }
+      - { label: An admin tool or script we know, next: confirm-admin }
+      - { label: Something else, next: connections }
+  - id: confirm-admin
+    action: Confirm with the owner of the script or the administrator that the run was expected.
+    title: Confirm it was expected
+  - id: expected
+    ask: Was it expected?
+    options:
+      - { label: Yes, next: conclusion }
+      - { label: No, next: connections }
+  - id: connections
+    hunt: host.connections
+    title: Network connections from the host
+    help: Look for downloads or connections to unknown external addresses right after the run.
+  - id: isolate
+    action: Ask for the host to be isolated through your EDR's approval process (SIEM XR does not isolate).
+    title: Request isolation
+  - id: conclusion
+    note: Write the conclusion (benign or malicious, what ran, what was done).
+    conclusion: true

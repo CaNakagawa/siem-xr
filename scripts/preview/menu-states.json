@@ -1,0 +1,58 @@
+{
+  "steps": [
+    {
+      "eval": "(async()=>{const { Menu:Panel }=await import('/src/scene/menu.js');const place=Panel.prototype.placeAt;Panel.prototype.placeAt=function(...args){window.qaPanel=this;place.apply(this,args)};})()"
+    },
+    {
+      "key": "m"
+    },
+    {
+      "until": "!!window.qaPanel"
+    },
+    {
+      "eval": "window.qaSpot=(action)=>{const obj=qaPanel.targets.find(item=>item.userData.action===action);const scene=qaPanel.root.parent;const camera=scene.children.find(c=>c.isCamera);const p=obj.position.clone();obj.getWorldPosition(p);p.project(camera);return [(p.x+1)*innerWidth/2,(1-p.y)*innerHeight/2]}"
+    },
+    {
+      "screenshot": "menu-normal-disabled"
+    },
+    {
+      "pointer": "mouseMoved",
+      "at": "qaSpot('severity:high')"
+    },
+    {
+      "wait": 220
+    },
+    {
+      "screenshot": "menu-hover"
+    },
+    {
+      "pointer": "mousePressed",
+      "at": "qaSpot('severity:high')"
+    },
+    {
+      "wait": 220
+    },
+    {
+      "screenshot": "menu-pressed"
+    },
+    {
+      "pointer": "mouseReleased",
+      "at": "qaSpot('severity:high')"
+    },
+    {
+      "wait": 220
+    },
+    {
+      "screenshot": "menu-released"
+    },
+    {
+      "key": "Tab"
+    },
+    {
+      "wait": 200
+    },
+    {
+      "screenshot": "menu-focus"
+    }
+  ]
+}

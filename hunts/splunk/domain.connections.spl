@@ -1,0 +1,6 @@
+# id: domain.connections
+# title: Hosts contacting it
+# indicator: domain
+# columns: _time Time | host:host Host | src_ip:ip Source | dest_ip:ip Destination | dest_port Port | process:process Process
+$base:connections$ (dest_domain=$domain$ OR query=$domain$ OR QueryName=$domain$)
+| eval host=coalesce(src_host, dvc, Computer, host), src_ip=coalesce(src_ip, SourceIp, src), dest_ip=coalesce(dest_ip, DestinationIp, dest), dest_port=coalesce(dest_port, DestinationPort), domain=coalesce(dest_domain, query, QueryName), process=coalesce(process_name, app, Image)

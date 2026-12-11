@@ -1,0 +1,14 @@
+{
+  "desktopTest": "unavailable",
+  "steps": [
+    {
+      "eval": "document.querySelector('#open-desktop').click()"
+    },
+    {
+      "until": "document.querySelector('#remote-status').textContent.includes(\"Remote desktop isn't available in this session\")"
+    },
+    {
+      "screenshot": "unavailable"
+    }
+  ]
+}

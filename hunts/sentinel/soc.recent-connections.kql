@@ -1,0 +1,14 @@
+// id: soc.recent-connections
+// title: Network communications (last hour)
+// description: Every connection seen in the last hour, one row per host, destination and port, newest first.
+// tactics: command-and-control
+// techniques: T1071
+// hours: 1
+// columns: host:host Host | src_ip:ip Source | dest_ip:ip Destination | dest_port Port | domains:domain Domain | processes:process Process | connections Connections | last Last
+let connections = union isfuzzy=true
+  (DeviceNetworkEvents | project time=TimeGenerated, host=DeviceName, src_ip=LocalIP, dest_ip=RemoteIP, dest_port=tostring(RemotePort), domain=RemoteUrl, process=InitiatingProcessFileName),
+  (CommonSecurityLog | project time=TimeGenerated, host=DeviceName, src_ip=SourceIP, dest_ip=DestinationIP, dest_port=tostring(DestinationPort), domain=DestinationHostName, process="");
+connections
+| where isnotempty(dest_ip) or isnotempty(domain)
+| summarize connections=count(), last=max(time), domains=make_set(domain, 3), processes=make_set(process, 3) by host, src_ip, dest_ip, dest_port
+| order by last desc

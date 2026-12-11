@@ -1,0 +1,10 @@
+# id: soc.external-connections
+# title: Outbound to external addresses
+# tactics: command-and-control
+# techniques: T1071
+# columns: dest_ip:ip Destination | domains:domain Domain | hosts:host Hosts | connections Connections | last Last
+$base:connections$
+| eval host=coalesce(src_host, dvc, Computer, host), src_ip=coalesce(src_ip, SourceIp, src), dest_ip=coalesce(dest_ip, DestinationIp, dest), dest_port=coalesce(dest_port, DestinationPort), domain=coalesce(dest_domain, query, QueryName), process=coalesce(process_name, app, Image)
+| where isnotnull(dest_ip) AND match(dest_ip, "^[0-9a-fA-F:.]+$") AND NOT (cidrmatch("10.0.0.0/8", dest_ip) OR cidrmatch("172.16.0.0/12", dest_ip) OR cidrmatch("192.168.0.0/16", dest_ip) OR cidrmatch("127.0.0.0/8", dest_ip) OR cidrmatch("169.254.0.0/16", dest_ip))
+| stats count AS connections values(host) AS hosts values(domain) AS domains max(_time) AS last by dest_ip
+| sort - connections

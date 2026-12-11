@@ -1,0 +1,212 @@
+{
+  "id": "soc.office-child",
+  "title": "Office apps starting shells or scripts",
+  "tactics": [
+    "execution"
+  ],
+  "techniques": [
+    "T1204.002",
+    "T1059"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "user.name"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "process.parent.name"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.name"
+      ],
+      "label": "Process",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.command_line"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "process"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "process.parent.name": {
+                    "value": "winword.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.parent.name": {
+                    "value": "excel.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.parent.name": {
+                    "value": "powerpnt.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.parent.name": {
+                    "value": "outlook.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.parent.name": {
+                    "value": "onenote.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.parent.name": {
+                    "value": "msaccess.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.parent.name": {
+                    "value": "mspub.exe",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "process.name": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "cmd.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "wscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "cscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "mshta.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "rundll32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "regsvr32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "certutil.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "bitsadmin.exe",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

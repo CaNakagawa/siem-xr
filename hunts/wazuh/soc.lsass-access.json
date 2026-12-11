@@ -1,0 +1,167 @@
+{
+  "id": "soc.lsass-access",
+  "title": "Credential dumping (LSASS)",
+  "tactics": [
+    "credential-access"
+  ],
+  "techniques": [
+    "T1003.001"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "agent.name",
+        "data.win.system.computer"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "data.win.eventdata.user",
+        "data.win.eventdata.subjectUserName",
+        "data.audit.auid"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "data.win.eventdata.image",
+        "data.win.eventdata.newProcessName",
+        "data.audit.exe"
+      ],
+      "label": "Process",
+      "type": "process"
+    },
+    {
+      "field": [
+        "data.win.eventdata.parentImage",
+        "data.win.eventdata.parentProcessName"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "data.win.eventdata.commandLine",
+        "data.audit.execve.a0"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "term": {
+                        "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational"
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.system.eventID": "1"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "data.win.system.eventID": "4688"
+                }
+              },
+              {
+                "exists": {
+                  "field": "data.audit.exe"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "*comsvcs*minidump*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "*procdump*lsass*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "*sekurlsa*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "*lsass.dmp*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "*comsvcs*minidump*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "*procdump*lsass*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "*sekurlsa*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "*lsass.dmp*",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

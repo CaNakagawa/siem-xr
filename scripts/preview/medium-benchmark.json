@@ -1,0 +1,17 @@
+{
+  "settings": {
+    "effects": "Medium"
+  },
+  "steps": [
+    {
+      "wait": 600
+    },
+    {
+      "report": "Median desktop frame (ms)",
+      "eval": "new Promise(resolve=>{let last=0;const samples=[];function frame(t){if(last)samples.push(t-last);last=t;if(samples.length===35)resolve(samples.sort((a,b)=>a-b)[17]);else requestAnimationFrame(frame)}requestAnimationFrame(frame)})"
+    },
+    {
+      "screenshot": "medium"
+    }
+  ]
+}

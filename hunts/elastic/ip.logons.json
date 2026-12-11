@@ -1,0 +1,60 @@
+{
+  "id": "ip.logons",
+  "title": "Sign-ins from this address",
+  "indicator": "ip",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "user.name"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "event.outcome"
+      ],
+      "label": "Result"
+    },
+    {
+      "field": [
+        "winlog.logon.type"
+      ],
+      "label": "Type"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "authentication"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "source.ip": "$ip$"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "steps": [
+    { "wait": 1500 },
+    {
+      "eval": "(()=>{const d=window.siemxrDebug;const cam=d.camera();const anchor=d.graph.root;const many=Array.from({length:8},(_,i)=>({id:'o'+i,label:'Option '+(i+1),sub:'eight options'}));d.choiceMenu.open('EIGHT OPTIONS',many,anchor,cam,()=>{});return d.choiceMenu.canvas.height})()",
+      "report": true
+    },
+    { "wait": 600 },
+    {
+      "eval": "(()=>{const d=window.siemxrDebug;const cam=d.camera();d.choiceMenu.open('THREE OPTIONS',[{id:'add',label:'Add to this investigation',sub:'its indicators join the graph'},{id:'own',label:'Investigate it on its own',sub:'new focus and a new case'},{id:'select',label:'Show it on the wall',sub:'leaves the investigation'}],d.graph.root,cam,()=>{});return d.choiceMenu.canvas.height})()",
+      "report": true
+    },
+    { "wait": 800 },
+    { "screenshot": "choice-resize" }
+  ]
+}

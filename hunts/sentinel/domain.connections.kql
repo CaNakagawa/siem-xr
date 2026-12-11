@@ -1,0 +1,11 @@
+// id: domain.connections
+// title: Connections to this domain
+// indicator: domain
+// columns: time Time | host:host Host | src_ip:ip Source | dest_ip:ip Destination | dest_port Port | process:process Process
+let connections = union isfuzzy=true
+  (DeviceNetworkEvents | project time=TimeGenerated, host=DeviceName, src_ip=LocalIP, dest_ip=RemoteIP, dest_port=tostring(RemotePort), domain=RemoteUrl, process=InitiatingProcessFileName),
+  (CommonSecurityLog | project time=TimeGenerated, host=DeviceName, src_ip=SourceIP, dest_ip=DestinationIP, dest_port=tostring(DestinationPort), domain=DestinationHostName, process="");
+connections
+| where domain =~ $domain$ or domain endswith strcat(".", $domain$)
+| project time, host, src_ip, dest_ip, dest_port, process
+| order by time desc

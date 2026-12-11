@@ -1,0 +1,8 @@
+# id: soc.lateral-movement
+# title: Lateral movement (SMB, RPC, RDP, WinRM, SSH)
+# tactics: lateral-movement
+# techniques: T1021
+# columns: _time Time | host:host Host | src_ip:ip Source | dest_ip:ip Destination | dest_port Port | process:process Process
+$base:connections$ (dest_port=22 OR DestinationPort=22 OR dest_port=135 OR DestinationPort=135 OR dest_port=139 OR DestinationPort=139 OR dest_port=445 OR DestinationPort=445 OR dest_port=3389 OR DestinationPort=3389 OR dest_port=5985 OR DestinationPort=5985 OR dest_port=5986 OR DestinationPort=5986)
+| eval host=coalesce(src_host, dvc, Computer, host), src_ip=coalesce(src_ip, SourceIp, src), dest_ip=coalesce(dest_ip, DestinationIp, dest), dest_port=coalesce(dest_port, DestinationPort), domain=coalesce(dest_domain, query, QueryName), process=coalesce(process_name, app, Image)
+| where (cidrmatch("10.0.0.0/8", dest_ip) OR cidrmatch("172.16.0.0/12", dest_ip) OR cidrmatch("192.168.0.0/16", dest_ip) OR cidrmatch("127.0.0.0/8", dest_ip) OR cidrmatch("169.254.0.0/16", dest_ip)) AND (cidrmatch("10.0.0.0/8", src_ip) OR cidrmatch("172.16.0.0/12", src_ip) OR cidrmatch("192.168.0.0/16", src_ip) OR cidrmatch("127.0.0.0/8", src_ip) OR cidrmatch("169.254.0.0/16", src_ip))

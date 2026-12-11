@@ -1,0 +1,53 @@
+{
+  "steps": [
+    {
+      "click": [
+        240,
+        200
+      ]
+    },
+    {
+      "until": "!document.querySelector('#inspector').hidden"
+    },
+    {
+      "screenshot": "inspect-wide"
+    },
+    {
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "until": "innerWidth===390 && document.querySelector('#inspector').getBoundingClientRect().top>=document.querySelector('#toolbar').getBoundingClientRect().bottom && document.querySelector('#inspector').getBoundingClientRect().right<=innerWidth"
+    },
+    {
+      "eval": "(()=>{const buttons=[...document.querySelectorAll('#inspector button')];for(const b of buttons){const r=b.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);if(!b.contains(hit)||r.width<24||r.height<24)throw Error('Obscured or small control: '+b.textContent)}return buttons.map(b=>b.getAttribute('aria-label')||b.textContent)})()",
+      "report": "Reachable controls at 390px"
+    },
+    {
+      "screenshot": "inspect-narrow"
+    },
+    {
+      "key": "Escape"
+    },
+    {
+      "until": "document.querySelector('#inspector').hidden"
+    },
+    {
+      "size": [
+        1000,
+        600
+      ]
+    },
+    {
+      "key": "m"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "screenshot": "menu"
+    }
+  ]
+}

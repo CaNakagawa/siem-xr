@@ -1,0 +1,11 @@
+// id: user.processes
+// title: Processes this user ran
+// indicator: user
+// columns: time Time | host:host Host | process:process Process | parent:process Parent | command_line Command line
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| where (user =~ $user$ or user =~ $user:short$ or user startswith strcat($user:short$, "@"))
+| project time, host, process, parent, command_line
+| order by time desc

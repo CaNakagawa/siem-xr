@@ -1,0 +1,11 @@
+// id: process.hosts
+// title: Hosts that ran this process
+// indicator: process
+// columns: host:host Host | users:user Users | runs Runs | last Last seen
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| where process =~ $process$ or process endswith strcat("\\", $process$)
+| summarize runs=count(), users=make_set(user, 5), last=max(time) by host
+| order by runs desc

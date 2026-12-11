@@ -1,0 +1,12 @@
+{
+  "steps": [
+    { "click": [240, 200] },
+    { "until": "!document.querySelector('#inspector').hidden" },
+    {
+      "eval": "document.querySelector('#inspect-back').click(); const state=window.siemxrDebug.state(); const alert=state.alerts.find(item=>item.title==='Volume shadow copies deleted'); if(state.selectedId!==null || alert?.status!=='open') throw Error('Back to queue changed selection or alert status'); ({selectedId:state.selectedId,status:alert?.status})",
+      "report": "Back to queue check:"
+    },
+    { "wait": 200 },
+    { "screenshot": "back-to-queue" }
+  ]
+}

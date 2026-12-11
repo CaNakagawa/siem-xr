@@ -1,0 +1,75 @@
+{
+  "id": "process.hosts",
+  "title": "Hosts running it",
+  "indicator": "process",
+  "columns": [
+    {
+      "field": "host",
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": "users",
+      "label": "Users",
+      "type": "user"
+    },
+    {
+      "field": "count",
+      "label": "Runs"
+    },
+    {
+      "field": "last",
+      "label": "Last seen"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "process"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "process.name": {
+                    "value": "$process$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "host": {
+      "terms": {
+        "field": "host.name",
+        "size": 200
+      },
+      "aggs": {
+        "users": {
+          "terms": {
+            "field": "user.name",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

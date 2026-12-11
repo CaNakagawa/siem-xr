@@ -1,0 +1,82 @@
+{
+  "id": "soc.rare-processes",
+  "title": "Rare processes (fewest runs)",
+  "tactics": [
+    "execution"
+  ],
+  "techniques": [
+    "T1204"
+  ],
+  "columns": [
+    {
+      "field": "process",
+      "label": "Process",
+      "type": "process"
+    },
+    {
+      "field": "hosts",
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": "users",
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": "count",
+      "label": "Runs"
+    },
+    {
+      "field": "last",
+      "label": "Last"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "process"
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "process": {
+      "terms": {
+        "field": "process.name",
+        "size": 50,
+        "order": {
+          "_count": "asc"
+        }
+      },
+      "aggs": {
+        "hosts": {
+          "terms": {
+            "field": "host.name",
+            "size": 5
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "users": {
+          "terms": {
+            "field": "user.name",
+            "size": 5
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# id: ip.logons
+# title: Sign-ins from this address
+# indicator: ip
+# columns: _time Time | user:user User | host:host Host | result Result | logon_type Type
+$base:logons$ (src_ip=$ip$ OR src=$ip$ OR IpAddress=$ip$ OR Source_Network_Address=$ip$)
+| eval host=coalesce(dest_host, dvc, Computer, ComputerName, host), user=coalesce(user, TargetUserName, mvindex(Account_Name, -1)), src_ip=coalesce(src_ip, src, IpAddress, Source_Network_Address), result=case(EventCode=4624, "success", EventCode=4625, "failure", true(), coalesce(action, result, outcome)), logon_type=coalesce(logon_type, LogonType, Logon_Type)

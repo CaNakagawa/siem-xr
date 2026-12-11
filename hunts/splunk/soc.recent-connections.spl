@@ -1,0 +1,12 @@
+# id: soc.recent-connections
+# title: Network communications (last hour)
+# description: Every connection seen in the last hour, one row per host, destination and port, newest first.
+# tactics: command-and-control
+# techniques: T1071
+# hours: 1
+# columns: host:host Host | src_ip:ip Source | dest_ip:ip Destination | dest_port Port | domains:domain Domain | processes:process Process | connections Connections | last Last
+$base:connections$
+| eval host=coalesce(src_host, dvc, Computer, host), src_ip=coalesce(src_ip, SourceIp, src), dest_ip=coalesce(dest_ip, DestinationIp, dest), dest_port=coalesce(dest_port, DestinationPort), domain=coalesce(dest_domain, query, QueryName), process=coalesce(process_name, app, Image)
+| where isnotnull(dest_ip) OR isnotnull(domain)
+| stats count AS connections values(domain) AS domains values(process) AS processes max(_time) AS last by host, src_ip, dest_ip, dest_port
+| sort - last

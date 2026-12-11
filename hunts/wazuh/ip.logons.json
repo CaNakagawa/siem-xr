@@ -1,0 +1,93 @@
+{
+  "id": "ip.logons",
+  "title": "Sign-ins from this address",
+  "indicator": "ip",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "data.win.eventdata.targetUserName",
+        "data.dstuser",
+        "data.srcuser"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "agent.name",
+        "data.win.system.computer"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "rule.description"
+      ],
+      "label": "Result"
+    },
+    {
+      "field": [
+        "data.win.eventdata.logonType"
+      ],
+      "label": "Type"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "terms": {
+                  "data.win.system.eventID": [
+                    "4624",
+                    "4625"
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "rule.groups": [
+                    "authentication_success",
+                    "authentication_failed",
+                    "authentication_failures"
+                  ]
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "data.win.eventdata.ipAddress": {
+                    "value": "$ip$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.srcip": {
+                    "value": "$ip$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

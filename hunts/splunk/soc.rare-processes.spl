@@ -1,0 +1,11 @@
+# id: soc.rare-processes
+# title: Rare processes (one host only)
+# tactics: execution
+# techniques: T1204
+# columns: process:process Process | host:host Host | users:user User | parents:process Parent | runs Runs | command_line Command line
+$base:processes$
+| eval host=coalesce(dvc, Computer, host), user=coalesce(user, User), process=coalesce(process_name, Image, New_Process_Name), parent=coalesce(parent_process_name, ParentImage, Creator_Process_Name), command_line=coalesce(command_line, CommandLine, Process_Command_Line)
+| eval process=replace(process, "^.*[\\\\/]", "")
+| stats dc(host) AS host_count values(host) AS host values(user) AS users values(parent) AS parents count AS runs first(command_line) AS command_line by process
+| where host_count = 1
+| sort runs

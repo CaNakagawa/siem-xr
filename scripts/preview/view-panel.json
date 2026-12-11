@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {
+      "key": "v"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "view-panel"
+    }
+  ]
+}

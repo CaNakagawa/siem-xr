@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "preset": "desk"
+  },
+  "steps": [
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "desk"
+    }
+  ]
+}

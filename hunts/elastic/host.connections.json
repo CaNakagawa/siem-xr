@@ -1,0 +1,72 @@
+{
+  "id": "host.connections",
+  "title": "Network connections",
+  "indicator": "host",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "source.ip"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "destination.ip"
+      ],
+      "label": "Destination",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "destination.port"
+      ],
+      "label": "Port"
+    },
+    {
+      "field": [
+        "destination.domain",
+        "dns.question.name"
+      ],
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "field": [
+        "process.name"
+      ],
+      "label": "Process",
+      "type": "process"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "network"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "host.name": {
+                    "value": "$host$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

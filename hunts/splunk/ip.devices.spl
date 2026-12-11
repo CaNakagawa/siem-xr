@@ -1,0 +1,9 @@
+# id: ip.devices
+# title: Related devices
+# indicator: ip
+# scope: internal
+# columns: host:host Host | relation Relation | last Last seen
+$base:connections$ (src_ip=$ip$ OR src=$ip$ OR SourceIp=$ip$ OR dest_ip=$ip$ OR dest=$ip$ OR DestinationIp=$ip$)
+| eval host=coalesce(src_host, dvc, Computer, host), src_ip=coalesce(src_ip, SourceIp, src), dest_ip=coalesce(dest_ip, DestinationIp, dest), dest_port=coalesce(dest_port, DestinationPort), domain=coalesce(dest_domain, query, QueryName), process=coalesce(process_name, app, Image)
+| stats count AS connections max(_time) AS last by host
+| eval relation="Connected to or from it (".connections."x)"

@@ -1,0 +1,6 @@
+# id: process.connections
+# title: Its network connections
+# indicator: process
+# columns: _time Time | host:host Host | dest_ip:ip Destination | dest_port Port | domain:domain Domain
+$base:connections$ (process_name=$process$ OR app=$process$ OR Image=$process:endswith$)
+| eval host=coalesce(src_host, dvc, Computer, host), src_ip=coalesce(src_ip, SourceIp, src), dest_ip=coalesce(dest_ip, DestinationIp, dest), dest_port=coalesce(dest_port, DestinationPort), domain=coalesce(dest_domain, query, QueryName), process=coalesce(process_name, app, Image)

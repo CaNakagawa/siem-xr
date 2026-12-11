@@ -1,0 +1,13 @@
+// id: soc.lateral-movement
+// title: Remote admin connections between internal hosts
+// tactics: lateral-movement
+// techniques: T1021
+// columns: time Time | host:host Host | src_ip:ip Source | dest_ip:ip Destination | dest_port Port | process:process Process
+let connections = union isfuzzy=true
+  (DeviceNetworkEvents | project time=TimeGenerated, host=DeviceName, src_ip=LocalIP, dest_ip=RemoteIP, dest_port=tostring(RemotePort), domain=RemoteUrl, process=InitiatingProcessFileName),
+  (CommonSecurityLog | project time=TimeGenerated, host=DeviceName, src_ip=SourceIP, dest_ip=DestinationIP, dest_port=tostring(DestinationPort), domain=DestinationHostName, process="");
+connections
+| where dest_port in ("22", "135", "445", "3389", "5985", "5986")
+| where ipv4_is_private(src_ip) and ipv4_is_private(dest_ip)
+| project time, host, src_ip, dest_ip, dest_port, process
+| order by time desc

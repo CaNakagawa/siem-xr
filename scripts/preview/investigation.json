@@ -1,0 +1,17 @@
+{
+  "steps": [
+    { "wait": 1500 },
+    {
+      "eval": "(async()=>{const d=window.siemxrDebug;const alerts=d.state().alerts;const a=alerts.find(x=>x.entities.some(e=>e.value==='WS-FIN-07'));await d.hunt.investigate(a);await new Promise(r=>setTimeout(r,2500));const nodes=d.graph.graph.nodes.length;const markers=d.graph.relatedMarkers.map(m=>[m.userData.nodeId,m.userData.alerts.length]);return {focus:d.hunt.focus.map(x=>x.title),caseId:Boolean(d.hunt.caseId),nodes,markers,shared:alerts.filter(x=>x.id!==a.id&&x.entities.some(e=>a.entities.some(f=>f.type===e.type&&f.value===e.value))).length}})()",
+      "report": true
+    },
+    { "wait": 1500 },
+    { "screenshot": "investigation" },
+    {
+      "eval": "(async()=>{const d=window.siemxrDebug;const m=d.graph.relatedMarkers[0];if(!m)return 'no marker';const other=m.userData.alerts[0];await d.hunt.addAlert(other);await new Promise(r=>setTimeout(r,800));return {focus:d.hunt.focus.length,nodes:d.graph.graph.nodes.length,markers:d.graph.relatedMarkers.length}})()",
+      "report": true
+    },
+    { "wait": 1200 },
+    { "screenshot": "investigation-added" }
+  ]
+}

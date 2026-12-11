@@ -1,0 +1,12 @@
+// id: soc.rare-processes
+// title: Rare processes
+// tactics: execution
+// techniques: T1204
+// columns: process:process Process | host:host Host | users:user User | parents:process Parent | runs Runs | command_line Command line
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| summarize runs=count(), hosts=dcount(host), host=any(host), users=make_set(user, 3), parents=make_set(parent, 3), command_line=any(command_line) by process
+| where hosts == 1 and runs <= 3
+| order by runs asc

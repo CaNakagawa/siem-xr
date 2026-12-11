@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "eval": "(async()=>{const {EntityGraph}=await import('/src/scene/graph.js');const update=EntityGraph.prototype.update;EntityGraph.prototype.update=function(...args){window.graphCalls=0;this.root.traverse(o=>{if(o.material)o.onAfterRender=()=>{window.graphCalls++}});update.apply(this,args)};})()"
+    },
+    {
+      "until": "window.graphCalls > 0"
+    },
+    {
+      "eval": "if(graphCalls>=40)throw Error('Graph exceeds budget: '+graphCalls);document.querySelector('#render-counters').insertAdjacentText('afterend','');String(graphCalls)",
+      "report": "Graph draw calls"
+    },
+    {
+      "screenshot": "graph-budget"
+    }
+  ]
+}

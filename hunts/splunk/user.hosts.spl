@@ -1,0 +1,8 @@
+# id: user.hosts
+# title: Hosts used
+# indicator: user
+# columns: host:host Host | events Events | first First seen | last Last seen
+($base:logons$ (user=$user$ OR TargetUserName=$user$ OR Account_Name=$user$ OR user=$user:short$ OR TargetUserName=$user:short$ OR Account_Name=$user:short$)) OR ($base:processes$ (user=$user$ OR User=$user$ OR user=$user:short$ OR User=$user:short$ OR User=$user:endswith$))
+| eval host=coalesce(dest_host, dvc, Computer, ComputerName, host)
+| stats count AS events min(_time) AS first max(_time) AS last by host
+| sort - events

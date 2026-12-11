@@ -1,0 +1,13 @@
+# id: host.device
+# title: Device profile
+# indicator: host
+# columns: host:host Host | ip:ip Addresses | os OS | users:user Users seen | last Last seen | events Events
+# The host's own addresses come from its network events (Sysmon 3: the source of an outbound
+# connection, the destination of an inbound one) or a dvc_ip/host_ip field; the OS from the sourcetype.
+($base:processes$ OR $base:logons$ OR $base:connections$) (host=$host$ OR dvc=$host$ OR Computer=$host$ OR ComputerName=$host$ OR dest_host=$host$)
+| eval host=coalesce(dest_host, dvc, Computer, ComputerName, host)
+| eval ip=case(EventCode=3 AND lower(Initiated)="true", SourceIp, EventCode=3, DestinationIp, true(), coalesce(dvc_ip, host_ip))
+| eval os=case(match(sourcetype, "(?i)wineventlog|sysmon|windows"), "Windows", match(sourcetype, "(?i)linux|syslog|auditd|secure"), "Linux", match(sourcetype, "(?i)osx|macos"), "macOS", true(), null())
+| eval users=coalesce(user, User, TargetUserName)
+| stats values(ip) AS ip values(os) AS os values(users) AS users max(_time) AS last count AS events by host
+| eval ip=mvjoin(mvindex(ip, 0, 4), ", "), os=mvjoin(os, ", "), users=mvjoin(mvindex(users, 0, 4), ", ")

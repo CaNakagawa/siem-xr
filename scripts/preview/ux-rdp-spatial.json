@@ -1,0 +1,29 @@
+{
+  "desktopTest": "fixture",
+  "steps": [
+    {
+      "eval": "(async()=>{\n  const {spatialDesktop}=await import('/src/scene/desktop.js');\n  const {desktopController}=await import('/src/desktop.js');\n  const T=await import('/src/three.js');\n  const scene=new T.Scene(), camera=new T.PerspectiveCamera(70,1,0.05,50);\n  const client=desktopController(), panel=spatialDesktop(scene,client);\n  panel.open(camera);\n  window.spatialTest={client,panel,tap(x,y){\n    const mesh=panel.targets[0]; scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);\n    const point=new T.Vector3((x/1024-.5)*1.2,(.5-y/1000)*1.2*1000/1024,0);\n    mesh.localToWorld(point); point.project(camera);\n    const ray=new T.Raycaster();ray.setFromCamera(point,camera);\n    const [hit]=ray.intersectObjects(panel.targets);\n    if(!hit)throw Error('No spatial hit');panel.tap(hit.uv);\n  }};\n})()"
+    },
+    {
+      "until": "spatialTest.client.canConnect"
+    },
+    {
+      "eval": "spatialTest.tap(110,210)"
+    },
+    {
+      "until": "spatialTest.client.live"
+    },
+    {
+      "eval": "spatialTest.tap(55,725)"
+    },
+    {
+      "until": "spatialTest.client.canvas.getContext('2d').getImageData(500,320,1,1).data[0]===86"
+    },
+    {
+      "eval": "spatialTest.tap(945,25)"
+    },
+    {
+      "until": "!spatialTest.client.opened && !spatialTest.panel.targets.length"
+    }
+  ]
+}

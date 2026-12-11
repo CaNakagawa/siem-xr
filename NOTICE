@@ -1,0 +1,11 @@
+SIEM XR
+Copyright 2026 the SIEM XR author
+
+SIEM XR is licensed under the PolyForm Internal Use License 1.0.0 (see LICENSE,
+or https://polyformproject.org/licenses/internal-use/1.0.0). You may use and
+change it for the internal business operations of you and your company. You may
+not distribute it, in its original or a changed form. It is not open source.
+
+Bundled third-party software keeps its own licence:
+- three.js (apps/xr/vendor/three.module.min.js), MIT licence,
+  Copyright 2010-2024 Three.js Authors.

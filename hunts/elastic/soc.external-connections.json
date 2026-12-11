@@ -1,0 +1,110 @@
+{
+  "id": "soc.external-connections",
+  "title": "Outbound to external addresses",
+  "tactics": [
+    "command-and-control"
+  ],
+  "techniques": [
+    "T1071"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "destination.ip"
+      ],
+      "label": "Destination",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "destination.port"
+      ],
+      "label": "Port"
+    },
+    {
+      "field": [
+        "destination.domain",
+        "dns.question.name"
+      ],
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "field": [
+        "process.name"
+      ],
+      "label": "Process",
+      "type": "process"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "network"
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "exists": {
+                  "field": "destination.ip"
+                }
+              }
+            ],
+            "must_not": [
+              {
+                "term": {
+                  "destination.ip": "10.0.0.0/8"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "127.0.0.0/8"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "172.16.0.0/12"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "192.168.0.0/16"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "169.254.0.0/16"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "fe80::/10"
+                }
+              },
+              {
+                "term": {
+                  "destination.ip": "fc00::/7"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

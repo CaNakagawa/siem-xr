@@ -1,0 +1,84 @@
+{
+  "id": "soc.scheduled-tasks",
+  "title": "Scheduled tasks created",
+  "tactics": [
+    "persistence"
+  ],
+  "techniques": [
+    "T1053.005"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "user.name"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "process.parent.name"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.command_line"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "process"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "process.name": {
+                    "value": "schtasks.exe",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "*/create*",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

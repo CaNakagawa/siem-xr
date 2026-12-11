@@ -1,0 +1,12 @@
+// id: soc.scheduled-tasks
+// title: Scheduled tasks created
+// tactics: persistence
+// techniques: T1053.005
+// columns: time Time | host:host Host | user:user User | parent:process Parent | command_line Command line
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| where process endswith "\\schtasks.exe" and command_line has "/create"
+| project time, host, user, parent, command_line
+| order by time desc

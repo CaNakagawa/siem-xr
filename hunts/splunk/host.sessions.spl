@@ -1,0 +1,9 @@
+# id: host.sessions
+# title: Sessions on this host
+# description: Sign-ins and sign-outs on the host (Windows 4624/4634/4647, Linux session opened/closed), to tell which sessions are still open. Windows system accounts are left out.
+# indicator: host
+# columns: _time Time | user:user User | src_ip:ip Source | event Event | logon_type Type
+($base:logons$ OR EventCode=4634 OR EventCode=4647 OR "session opened" OR "session closed") (host=$host$ OR dvc=$host$ OR Computer=$host$ OR ComputerName=$host$ OR dest_host=$host$)
+| eval user=coalesce(user, TargetUserName, mvindex(Account_Name, -1)), src_ip=coalesce(src_ip, src, IpAddress, Source_Network_Address), logon_type=coalesce(logon_type, LogonType, Logon_Type)
+| eval event=case(EventCode=4624, "session opened", EventCode=4634 OR EventCode=4647, "session closed", like(_raw, "%session closed%"), "session closed", like(_raw, "%session opened%"), "session opened", match(lower(coalesce(action, result, outcome, "")), "^(success|succeeded|allowed?|ok)$"), "session opened")
+| where isnotnull(event) AND NOT (logon_type="4" OR logon_type="5") AND NOT match(coalesce(user, ""), "(?i)^(DWM-|UMFD-)|\\$$|^(SYSTEM|LOCAL SERVICE|NETWORK SERVICE|ANONYMOUS LOGON)$")

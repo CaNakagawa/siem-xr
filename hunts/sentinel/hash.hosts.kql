@@ -1,0 +1,11 @@
+// id: hash.hosts
+// title: Hosts with this file hash
+// indicator: hash
+// columns: time Time | host:host Host | user:user User | process:process Process | command_line Command line
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| where hash =~ $hash$
+| project time, host, user, process, command_line
+| order by time desc

@@ -1,0 +1,13 @@
+// id: host.sessions
+// title: Sessions on this host
+// description: Sign-ins and sign-outs on the host (Windows 4624/4634/4647, Defender logons), to tell which sessions are still open. Windows system accounts are left out.
+// indicator: host
+// columns: time Time | user:user User | src_ip:ip Source | event Event | logon_type Type
+let sessions = union isfuzzy=true
+  (SecurityEvent | where EventID in (4624, 4634, 4647) and LogonType !in (4, 5) | project time=TimeGenerated, host=Computer, user=TargetUserName, src_ip=IpAddress, event=iff(EventID == 4624, "session opened", "session closed"), logon_type=tostring(LogonType)),
+  (DeviceLogonEvents | where ActionType == "LogonSuccess" | project time=TimeGenerated, host=DeviceName, user=AccountName, src_ip=RemoteIP, event="session opened", logon_type=tostring(LogonType));
+sessions
+| where host =~ $host$ or host startswith strcat($host$, ".")
+| where not(user matches regex @"(?i)^(DWM-|UMFD-)|\$$|^(SYSTEM|LOCAL SERVICE|NETWORK SERVICE|ANONYMOUS LOGON)$")
+| project time, user, src_ip, event, logon_type
+| order by time desc

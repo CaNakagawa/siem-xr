@@ -1,0 +1,230 @@
+{
+  "id": "user.hosts",
+  "title": "Hosts used",
+  "indicator": "user",
+  "columns": [
+    {
+      "field": "host",
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": "count",
+      "label": "Events"
+    },
+    {
+      "field": "first",
+      "label": "First seen"
+    },
+    {
+      "field": "last",
+      "label": "Last seen"
+    }
+  ],
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "bool": {
+            "filter": [
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "terms": {
+                        "data.win.system.eventID": [
+                          "4624",
+                          "4625"
+                        ]
+                      }
+                    },
+                    {
+                      "terms": {
+                        "rule.groups": [
+                          "authentication_success",
+                          "authentication_failed",
+                          "authentication_failures"
+                        ]
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              },
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "term": {
+                        "data.win.eventdata.targetUserName": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.eventdata.targetUserName": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.dstuser": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.dstuser": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.srcuser": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.srcuser": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "bool": {
+                        "filter": [
+                          {
+                            "term": {
+                              "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational"
+                            }
+                          },
+                          {
+                            "term": {
+                              "data.win.system.eventID": "1"
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.system.eventID": "4688"
+                      }
+                    },
+                    {
+                      "exists": {
+                        "field": "data.audit.exe"
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              },
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "term": {
+                        "data.win.eventdata.user": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.eventdata.user": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.eventdata.subjectUserName": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.eventdata.subjectUserName": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.audit.auid": {
+                          "value": "$user$",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.audit.auid": {
+                          "value": "$user:short$",
+                          "case_insensitive": true
+                        }
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  },
+  "aggs": {
+    "host": {
+      "terms": {
+        "field": "agent.name",
+        "size": 200
+      },
+      "aggs": {
+        "first": {
+          "min": {
+            "field": "@timestamp"
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

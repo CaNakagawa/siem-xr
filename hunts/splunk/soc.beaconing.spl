@@ -1,0 +1,14 @@
+# id: soc.beaconing
+# title: Possible beaconing (regular intervals)
+# tactics: command-and-control
+# techniques: T1071,T1573
+# columns: host:host Host | dest_ip:ip Destination | domains:domain Domain | connections Connections | interval Interval | jitter Jitter
+$base:connections$
+| eval host=coalesce(src_host, dvc, Computer, host), src_ip=coalesce(src_ip, SourceIp, src), dest_ip=coalesce(dest_ip, DestinationIp, dest), dest_port=coalesce(dest_port, DestinationPort), domain=coalesce(dest_domain, query, QueryName), process=coalesce(process_name, app, Image)
+| where isnotnull(dest_ip)
+| sort 0 host dest_ip _time
+| streamstats current=f last(_time) AS previous by host dest_ip
+| eval gap=_time-previous
+| stats count AS connections avg(gap) AS mean stdev(gap) AS deviation values(domain) AS domains by host dest_ip
+| where connections >= 5 AND mean > 0 AND deviation / mean < 0.35
+| eval interval=round(mean / 60, 1)." min", jitter=round(100 * deviation / mean)."%"

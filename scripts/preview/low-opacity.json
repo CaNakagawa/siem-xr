@@ -1,0 +1,16 @@
+{
+  "settings": {
+    "global": 0.6,
+    "windows": {
+      "wall": 0.5
+    }
+  },
+  "steps": [
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "low-opacity"
+    }
+  ]
+}

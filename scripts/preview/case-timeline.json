@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "(async()=>{const call=(m,p,b)=>fetch(p,{method:m,credentials:'same-origin',headers:{'content-type':'application/json','x-siemxr-request':'1'},body:b&&JSON.stringify(b)}).then(r=>r.json());const {alerts}=await call('GET','/api/alerts');const a=alerts.find(x=>x.entities.some(e=>e.value==='WS-FIN-07'));const {case:c}=await call('POST','/api/cases',{alertId:a.id,title:'WS-FIN-07 macro to PowerShell'});await call('POST','/api/cases/'+c.id+'/notes',{text:'Conclusion: macro in invoice_2026.docm started encoded PowerShell'});window.siemxrDebug.hunt.enter(a);await window.siemxrDebug.hunt.openCase(c.id);await window.siemxrDebug.hunt.run('process.tree',{type:'process',value:'WINWORD.EXE'},'Process tree');await window.siemxrDebug.hunt.run('ip.connections',{type:'ip',value:'203.0.113.45'},'Connections');await window.siemxrDebug.hunt.refreshCase();return c.id})()",
+      "report": true
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "eval": "(()=>{window.siemxrDebug.timeline.tap({x:0.62,y:0.62});return window.siemxrDebug.timeline.selected?.kind||'none'})()",
+      "report": true
+    },
+    {
+      "screenshot": "case-timeline"
+    },
+    {
+      "eval": "(async()=>{const id=window.siemxrDebug.hunt.caseId;const r=await fetch('/api/cases/'+id+'/report',{credentials:'same-origin'});const t=await r.text();return {status:r.status,lines:t.split('\\n').length,hasTimeline:/## Timeline/.test(t),events:window.siemxrDebug.timeline.events.length}})()",
+      "report": true
+    }
+  ]
+}

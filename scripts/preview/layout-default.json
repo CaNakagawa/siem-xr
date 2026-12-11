@@ -1,0 +1,51 @@
+{
+ "steps": [
+  {
+   "wait": 1800
+  },
+  {
+   "eval": "(()=>{const d=window.siemxrDebug;const g=d.windowRoots.graph;g.position.x+=0.6;g.scale.setScalar(0.7);d.windowRoots.detail.position.x-=0.5;d.saveDefaultLayout();return {graphX:+g.position.x.toFixed(3)}})()",
+   "report": "moved graph and saved"
+  },
+  {
+   "wait": 800
+  },
+  {
+   "eval": "(()=>{const d=window.siemxrDebug;const s=d.defaultLayout();return {saved:!!s,windows:Object.keys(s?.layout||{}).filter(k=>s.layout[k]?.p)}})()",
+   "report": "saved default"
+  },
+  {
+   "eval": "(()=>{const d=window.siemxrDebug;const g=d.windowRoots.graph;g.position.x-=1.5;g.scale.setScalar(1.8);d.resetLayout();return {graphX:+g.position.x.toFixed(3),scale:+g.scale.x.toFixed(2)}})()",
+   "report": "Reset goes to saved"
+  },
+  {
+   "wait": 900
+  },
+  {
+   "screenshot": "layout-reset-to-saved"
+  },
+  {
+   "eval": "(()=>{const d=window.siemxrDebug;d.resetLayout(true);const g=d.windowRoots.graph;return {graphX:+g.position.x.toFixed(3),scale:+g.scale.x.toFixed(2),stillSaved:!!d.defaultLayout()}})()",
+   "report": "Original layout"
+  },
+  {
+   "eval": "(()=>{window.__mark=1;localStorage.removeItem('siemxr.layout.v1');setTimeout(()=>location.reload(),50);return 'reloading'})()"
+  },
+  {
+   "wait": 6000
+  },
+  {
+   "eval": "(()=>{const d=window.siemxrDebug;const g=d.windowRoots.graph;return {reloaded:!window.__mark,local:!!localStorage.getItem('siemxr.layout.v1'),href:location.href,graphX:+g.position.x.toFixed(3),scale:+g.scale.x.toFixed(2),message:d.state().message}})()",
+   "report": "fresh device starts from saved"
+  },
+  {
+   "key": "m"
+  },
+  {
+   "wait": 500
+  },
+  {
+   "screenshot": "layout-menu"
+  }
+ ]
+}

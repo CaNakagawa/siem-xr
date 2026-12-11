@@ -1,0 +1,14 @@
+// id: soc.shadow-copy
+// title: Shadow copies deleted
+// tactics: impact
+// techniques: T1490
+// columns: time Time | host:host Host | user:user User | process:process Process | parent:process Parent | command_line Command line
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| where (process endswith "\\vssadmin.exe" and command_line has "delete" and command_line has "shadows")
+   or (process endswith "\\wmic.exe" and command_line has "shadowcopy" and command_line has "delete")
+   or (process endswith "\\wbadmin.exe" and command_line has "delete")
+| project time, host, user, process, parent, command_line
+| order by time desc

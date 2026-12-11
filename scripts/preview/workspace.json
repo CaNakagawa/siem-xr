@@ -1,0 +1,1 @@
+{ "steps": [ { "wait": 2500 }, { "screenshot": "workspace" } ] }

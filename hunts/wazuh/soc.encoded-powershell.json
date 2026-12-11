@@ -1,0 +1,294 @@
+{
+  "id": "soc.encoded-powershell",
+  "title": "Encoded PowerShell",
+  "tactics": [
+    "execution"
+  ],
+  "techniques": [
+    "T1059.001",
+    "T1027"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "agent.name",
+        "data.win.system.computer"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "data.win.eventdata.user",
+        "data.win.eventdata.subjectUserName",
+        "data.audit.auid"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "data.win.eventdata.parentImage",
+        "data.win.eventdata.parentProcessName"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "data.win.eventdata.commandLine",
+        "data.audit.execve.a0"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "term": {
+                        "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational"
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.system.eventID": "1"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "data.win.system.eventID": "4688"
+                }
+              },
+              {
+                "exists": {
+                  "field": "data.audit.exe"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "* -e *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "* -en *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "* -enc *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "* -enco*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "* -ec *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.commandLine": {
+                    "value": "* -encodedcommand *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "* -e *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "* -en *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "* -enc *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "* -enco*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "* -ec *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.execve.a0": {
+                    "value": "* -encodedcommand *",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

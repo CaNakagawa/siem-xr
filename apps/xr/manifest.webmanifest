@@ -1,0 +1,18 @@
+{
+  "name": "SIEM XR",
+  "short_name": "SIEM XR",
+  "description": "Mixed-reality SOC room: alerts from Splunk, Elasticsearch, and the EDR lab around you.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#02060f",
+  "theme_color": "#02060f",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

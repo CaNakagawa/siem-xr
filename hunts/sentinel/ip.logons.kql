@@ -1,0 +1,12 @@
+// id: ip.logons
+// title: Sign-ins from this address
+// indicator: ip
+// columns: time Time | user:user User | host:host Host | result Result | logon_type Type
+let logons = union isfuzzy=true
+  (SecurityEvent | where EventID in (4624, 4625) | project time=TimeGenerated, host=Computer, user=TargetUserName, src_ip=IpAddress, result=iff(EventID == 4624, "success", "failure"), logon_type=tostring(LogonType)),
+  (DeviceLogonEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, src_ip=RemoteIP, result=iff(ActionType == "LogonSuccess", "success", "failure"), logon_type=tostring(LogonType)),
+  (SigninLogs | project time=TimeGenerated, host=AppDisplayName, user=UserPrincipalName, src_ip=IPAddress, result=iff(ResultType == "0", "success", "failure"), logon_type="Entra ID sign-in");
+logons
+| where src_ip == $ip$
+| project time, user, host, result, logon_type
+| order by time desc

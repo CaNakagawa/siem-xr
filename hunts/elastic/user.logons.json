@@ -1,0 +1,71 @@
+{
+  "id": "user.logons",
+  "title": "Sign-ins",
+  "indicator": "user",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "source.ip"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "event.outcome"
+      ],
+      "label": "Result"
+    },
+    {
+      "field": [
+        "winlog.logon.type"
+      ],
+      "label": "Type"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "authentication"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "user.name": {
+                    "value": "$user$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "user.name": {
+                    "value": "$user:short$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

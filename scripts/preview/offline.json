@@ -1,0 +1,11 @@
+{
+  "shell": "offline",
+  "steps": [
+    {
+      "wait": 300
+    },
+    {
+      "screenshot": "offline"
+    }
+  ]
+}

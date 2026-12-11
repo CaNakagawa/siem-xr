@@ -1,0 +1,190 @@
+{
+  "id": "host.sessions",
+  "title": "Sessions on this host",
+  "description": "Sign-ins and sign-outs on the host (PAM sessions, Windows 4624/4634/4647), to tell which sessions are still open. Windows system accounts (DWM-, UMFD-, machine accounts, SYSTEM) are left out.",
+  "indicator": "host",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "data.win.eventdata.targetUserName",
+        "data.dstuser",
+        "data.srcuser"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "data.win.eventdata.ipAddress",
+        "data.srcip"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "rule.description"
+      ],
+      "label": "Event"
+    },
+    {
+      "field": [
+        "data.win.eventdata.logonType"
+      ],
+      "label": "Type"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "terms": {
+                  "data.win.system.eventID": [
+                    "4624",
+                    "4634",
+                    "4647"
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "rule.id": [
+                    "5501",
+                    "5502"
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "rule.groups": [
+                    "authentication_success"
+                  ]
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "agent.name": {
+                    "value": "$host$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.system.computer": {
+                    "value": "$host$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "terms": {
+            "data.win.eventdata.logonType": [
+              "4",
+              "5"
+            ]
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "DWM-*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "UMFD-*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "*$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "SYSTEM",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "LOCAL SERVICE",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "NETWORK SERVICE",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "ANONYMOUS LOGON",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "Font Driver Host*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.targetUserName": {
+                    "value": "Window Manager*",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

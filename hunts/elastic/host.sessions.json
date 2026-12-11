@@ -1,0 +1,191 @@
+{
+  "id": "host.sessions",
+  "title": "Sessions on this host",
+  "description": "Sign-ins and sign-outs on the host, to tell which sessions are still open. Windows system accounts are left out.",
+  "indicator": "host",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "user.name"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "source.ip"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "event.action",
+        "event.code"
+      ],
+      "label": "Event"
+    },
+    {
+      "field": [
+        "winlog.logon.type"
+      ],
+      "label": "Type"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "term": {
+                        "event.category": "authentication"
+                      }
+                    },
+                    {
+                      "term": {
+                        "event.outcome": "success"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "event.code": [
+                    "4624",
+                    "4634",
+                    "4647"
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "event.action": [
+                    "logged-in",
+                    "logged-out",
+                    "log_on",
+                    "log_off"
+                  ]
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "host.name": {
+                    "value": "$host$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "terms": {
+            "winlog.logon.type": [
+              "Batch",
+              "Service"
+            ]
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "DWM-*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "UMFD-*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "*$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "SYSTEM",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "LOCAL SERVICE",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "NETWORK SERVICE",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "ANONYMOUS LOGON",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "Font Driver Host*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "user.name": {
+                    "value": "Window Manager*",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

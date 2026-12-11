@@ -1,0 +1,30 @@
+{
+  "name": "siem-xr",
+  "version": "1.1.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "description": "Mixed-reality SOC view for Meta Quest and other WebXR headsets, fed by Splunk, Elasticsearch, and other SIEMs through a read-only gateway.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env services/gateway/src/server.mjs",
+    "token": "node services/gateway/src/cli.mjs token",
+    "pair:qr": "node --env-file-if-exists=.env services/gateway/src/cli.mjs qr",
+    "pair": "node --env-file-if-exists=.env services/gateway/src/cli.mjs pair",
+    "devices": "node --env-file-if-exists=.env services/gateway/src/cli.mjs devices",
+    "secrets": "node --env-file-if-exists=.env services/gateway/src/secrets-cli.mjs",
+    "revoke": "node --env-file-if-exists=.env services/gateway/src/cli.mjs revoke",
+    "fixtures": "node --env-file-if-exists=.env scripts/load-fixtures.mjs",
+    "check": "node --env-file-if-exists=.env scripts/check-sources.mjs",
+    "test": "node --test test/*.test.mjs",
+    "package": "bash scripts/package.sh",
+    "icons": "node scripts/make-icons.mjs",
+    "build:rdp": "bash scripts/build-rdp.sh",
+    "setup": "bash install.sh setup",
+    "rdp-login": "node scripts/rdp-login.mjs",
+    "doctor": "node --env-file-if-exists=.env scripts/doctor.mjs",
+    "control": "node --env-file-if-exists=.env services/control/cli.mjs"
+  }
+}

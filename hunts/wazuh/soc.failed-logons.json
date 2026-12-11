@@ -1,0 +1,161 @@
+{
+  "id": "soc.failed-logons",
+  "title": "Failed sign-ins (brute force, spraying)",
+  "tactics": [
+    "credential-access"
+  ],
+  "techniques": [
+    "T1110"
+  ],
+  "columns": [
+    {
+      "field": [
+        "sources",
+        "sources2"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "users",
+        "users2",
+        "users3"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": "target",
+      "label": "Target",
+      "type": "host"
+    },
+    {
+      "field": "count",
+      "label": "Failures"
+    },
+    {
+      "field": "first",
+      "label": "First"
+    },
+    {
+      "field": "last",
+      "label": "Last"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "terms": {
+                  "data.win.system.eventID": [
+                    "4624",
+                    "4625"
+                  ]
+                }
+              },
+              {
+                "terms": {
+                  "rule.groups": [
+                    "authentication_success",
+                    "authentication_failed",
+                    "authentication_failures"
+                  ]
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "data.win.system.eventID": "4625"
+                }
+              },
+              {
+                "terms": {
+                  "rule.groups": [
+                    "authentication_failed",
+                    "authentication_failures"
+                  ]
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "target": {
+      "terms": {
+        "field": "agent.name",
+        "size": 100
+      },
+      "aggs": {
+        "sources": {
+          "terms": {
+            "field": "data.win.eventdata.ipAddress",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "sources2": {
+          "terms": {
+            "field": "data.srcip",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "users": {
+          "terms": {
+            "field": "data.win.eventdata.targetUserName",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "users2": {
+          "terms": {
+            "field": "data.dstuser",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "users3": {
+          "terms": {
+            "field": "data.srcuser",
+            "size": 10
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "first": {
+          "min": {
+            "field": "@timestamp"
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

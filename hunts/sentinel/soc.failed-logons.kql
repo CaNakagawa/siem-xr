@@ -1,0 +1,14 @@
+// id: soc.failed-logons
+// title: Failed sign-ins (brute force, spraying)
+// tactics: credential-access
+// techniques: T1110
+// columns: src_ip:ip Source | user:user User | targets:host Target | failures Failures | first First | last Last
+let logons = union isfuzzy=true
+  (SecurityEvent | where EventID in (4624, 4625) | project time=TimeGenerated, host=Computer, user=TargetUserName, src_ip=IpAddress, result=iff(EventID == 4624, "success", "failure"), logon_type=tostring(LogonType)),
+  (DeviceLogonEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, src_ip=RemoteIP, result=iff(ActionType == "LogonSuccess", "success", "failure"), logon_type=tostring(LogonType)),
+  (SigninLogs | project time=TimeGenerated, host=AppDisplayName, user=UserPrincipalName, src_ip=IPAddress, result=iff(ResultType == "0", "success", "failure"), logon_type="Entra ID sign-in");
+logons
+| where result == "failure"
+| summarize failures=count(), first=min(time), last=max(time), targets=make_set(host, 5) by src_ip, user
+| where failures >= 2
+| order by failures desc

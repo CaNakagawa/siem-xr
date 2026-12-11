@@ -1,0 +1,815 @@
+{
+  "id": "soc.office-child",
+  "title": "Office apps starting shells or scripts",
+  "tactics": [
+    "execution"
+  ],
+  "techniques": [
+    "T1204.002",
+    "T1059"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "agent.name",
+        "data.win.system.computer"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "data.win.eventdata.user",
+        "data.win.eventdata.subjectUserName",
+        "data.audit.auid"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "data.win.eventdata.parentImage",
+        "data.win.eventdata.parentProcessName"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "data.win.eventdata.image",
+        "data.win.eventdata.newProcessName",
+        "data.audit.exe"
+      ],
+      "label": "Process",
+      "type": "process"
+    },
+    {
+      "field": [
+        "data.win.eventdata.commandLine",
+        "data.audit.execve.a0"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "term": {
+                        "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational"
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.system.eventID": "1"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "data.win.system.eventID": "4688"
+                }
+              },
+              {
+                "exists": {
+                  "field": "data.audit.exe"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "winword.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "*\\\\winword.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "excel.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "*\\\\excel.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "powerpnt.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "*\\\\powerpnt.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "outlook.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "*\\\\outlook.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "onenote.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "*\\\\onenote.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "msaccess.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "*\\\\msaccess.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "mspub.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentImage": {
+                    "value": "*\\\\mspub.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "winword.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "*\\\\winword.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "excel.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "*\\\\excel.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "powerpnt.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "*\\\\powerpnt.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "outlook.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "*\\\\outlook.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "onenote.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "*\\\\onenote.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "msaccess.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "*\\\\msaccess.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "mspub.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.parentProcessName": {
+                    "value": "*\\\\mspub.exe",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "cmd.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\cmd.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "wscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\wscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "cscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\cscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "mshta.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\mshta.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "rundll32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\rundll32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "regsvr32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\regsvr32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "certutil.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\certutil.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.image": {
+                    "value": "bitsadmin.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.image": {
+                    "value": "*\\\\bitsadmin.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "cmd.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\cmd.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "wscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\wscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "cscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\cscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "mshta.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\mshta.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "rundll32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\rundll32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "regsvr32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\regsvr32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "certutil.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\certutil.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "bitsadmin.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.win.eventdata.newProcessName": {
+                    "value": "*\\\\bitsadmin.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "cmd.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\cmd.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "wscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\wscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "cscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\cscript.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "mshta.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\mshta.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "rundll32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\rundll32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "regsvr32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\regsvr32.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "certutil.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\certutil.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.audit.exe": {
+                    "value": "bitsadmin.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "data.audit.exe": {
+                    "value": "*\\\\bitsadmin.exe",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

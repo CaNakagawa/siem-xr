@@ -1,0 +1,16 @@
+{
+  "steps": [
+    { "wait": 1800 },
+    { "screenshot": "source-tabs-all" },
+    {
+      "eval": "(()=>{const d=window.siemxrDebug;d.setSource('splunk');const s=d.state();return {source:s.source,wall:d.wall().alerts?.length??null,tabs:d.sourceTabs.counts}})()",
+      "report": true
+    },
+    { "wait": 900 },
+    { "screenshot": "source-tabs-splunk" },
+    {
+      "eval": "(()=>{const d=window.siemxrDebug;d.setSource('all');return d.state().source})()",
+      "report": true
+    }
+  ]
+}

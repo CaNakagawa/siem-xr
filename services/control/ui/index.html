@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>SIEM XR control</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>SIEM XR <span>control</span></h1>
+    <p class="muted small">This computer only · secrets are write-only</p>
+  </div>
+  <div class="gateway-bar">
+    <span id="gateway-pill" class="pill">…</span>
+    <button id="pair-top" type="button" class="primary">Pair headset</button>
+    <button id="start" type="button">Start</button>
+    <button id="restart" type="button">Restart</button>
+    <button id="stop" type="button">Stop</button>
+    <span id="gateway-busy" class="muted small" aria-live="polite"></span>
+  </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" data-tab="overview">Overview</button>
+  <button type="button" role="tab" data-tab="sources">Sources</button>
+  <button type="button" role="tab" data-tab="headset">Headset &amp; network</button>
+  <button type="button" role="tab" data-tab="settings">Settings</button>
+</nav>
+<main>
+  <p id="notice" class="notice" hidden></p>
+
+  <section id="tab-overview" role="tabpanel" aria-label="Overview">
+    <div id="attention"></div>
+    <div id="tiles" class="tiles"></div>
+  </section>
+
+  <section id="tab-sources" role="tabpanel" aria-label="Sources" hidden>
+    <p class="muted small">"Connected" means the query works. "Receiving" means the newest alert is inside the gateway's time window. <strong>Test</strong> is read-only and uses the values in the form.</p>
+    <div id="sources"></div>
+  </section>
+
+  <section id="tab-headset" role="tabpanel" aria-label="Headset and network" hidden>
+    <div class="card pairing" id="pairing">
+      <div class="card-head"><h2>Pair a headset</h2></div>
+      <p class="muted small">Makes a one-time code for the headset's pairing screen. It works once, for 10 minutes, as an analyst without access to this computer's desktop or shell.</p>
+      <div class="row">
+        <label>Headset name <input id="pair-name" type="text" value="quest3" maxlength="40" autocomplete="off"></label>
+        <label>Analyst <input id="pair-analyst" type="text" maxlength="64" autocomplete="off" placeholder="same as the headset"></label>
+        <button id="pair-make" type="button" class="primary">Generate pairing code</button>
+      </div>
+      <p id="pair-code" class="pair-code" hidden aria-live="polite"></p>
+      <p id="pair-result" class="result small" aria-live="polite"></p>
+    </div>
+    <div class="columns">
+      <div class="card">
+        <div class="card-head"><h2>Headset (USB)</h2><button id="check-quest" type="button">Look for the headset</button></div>
+        <p class="muted small">Only the public gateway CA ever goes to the headset. You install it there yourself; every action asks first.</p>
+        <div id="quest"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Network</h2><button id="check-network" type="button">Check</button></div>
+        <p class="muted small">Read-only: addresses, what listens on the gateway port, firewall.</p>
+        <div id="network-check"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-settings" role="tabpanel" aria-label="Settings" hidden>
+    <div id="settings"></div>
+  </section>
+</main>
+<dialog id="ask" aria-labelledby="ask-text">
+  <p id="ask-text"></p>
+  <div class="row end">
+    <button id="ask-no" type="button">Cancel</button>
+    <button id="ask-yes" type="button" class="primary">OK</button>
+  </div>
+</dialog>
+</body>
+</html>

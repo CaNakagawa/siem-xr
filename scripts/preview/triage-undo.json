@@ -1,0 +1,32 @@
+{
+  "steps": [
+    {
+      "click": [
+        240,
+        200
+      ]
+    },
+    {
+      "until": "!document.querySelector(\"#inspector\").hidden"
+    },
+    {
+      "eval": "document.querySelector('#inspector [data-status=\"acknowledged\"]').click()"
+    },
+    {
+      "until": "document.querySelector('#inspector [data-status=\"acknowledged\"]').disabled"
+    },
+    {
+      "eval": "window.dispatchEvent(new KeyboardEvent('keydown',{key:'z',ctrlKey:true}))"
+    },
+    {
+      "until": "!document.querySelector('#inspector [data-status=\"acknowledged\"]').disabled"
+    },
+    {
+      "eval": "(async()=>{const {alerts}=await(await fetch('/api/alerts')).json();if(!alerts.every(a=>a.status==='open') || alerts.every(a=>!a.statusRevision))throw Error('Local undo did not restore the edited alert');return 'Local status restored and versioned'})()",
+      "report": "Triage check"
+    },
+    {
+      "screenshot": "selected"
+    }
+  ]
+}

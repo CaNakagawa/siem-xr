@@ -1,0 +1,38 @@
+{
+  "steps": [
+    {
+      "move": [
+        240,
+        199
+      ]
+    },
+    {
+      "wait": 300
+    },
+    {
+      "screenshot": "reticle-card"
+    },
+    {
+      "eval": "(async()=>{const { Menu:Panel }=await import('/src/scene/menu.js');const place=Panel.prototype.placeAt;Panel.prototype.placeAt=function(...args){window.qaPanel=this;place.apply(this,args)};})()"
+    },
+    {
+      "key": "m"
+    },
+    {
+      "until": "!!window.qaPanel"
+    },
+    {
+      "eval": "window.qaSpot=(action)=>{const obj=qaPanel.targets.find(item=>item.userData.action===action);const scene=qaPanel.root.parent;const camera=scene.children.find(c=>c.isCamera);const p=obj.position.clone();obj.getWorldPosition(p);p.project(camera);return [(p.x+1)*innerWidth/2,(1-p.y)*innerHeight/2]}"
+    },
+    {
+      "pointer": "mouseMoved",
+      "at": "qaSpot('severity:high')"
+    },
+    {
+      "wait": 350
+    },
+    {
+      "screenshot": "reticle-button"
+    }
+  ]
+}

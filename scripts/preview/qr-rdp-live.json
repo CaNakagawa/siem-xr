@@ -1,0 +1,39 @@
+{
+  "desktopTest": "local-rdp",
+  "steps": [
+    {
+      "until": "(()=>{const c=document.querySelector('#remote-frame'),d=c.getContext('2d').getImageData(0,0,1024,640).data;let colors=new Set();for(let i=0;i<d.length;i+=320)colors.add(d[i]*65536+d[i+1]*256+d[i+2]);return colors.size>=8})()"
+    },
+    {
+      "eval": "const b=document.querySelector('#remote-close'),r=b.getBoundingClientRect(),f=document.querySelector('#remote-frame').getBoundingClientRect();if(!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)) || f.bottom>innerHeight)throw Error('Close or desktop frame is clipped')"
+    },
+    {
+      "screenshot": "qr-rdp-login"
+    },
+    {
+      "eval": "window.fieldInk=()=>{const d=document.querySelector('#remote-frame').getContext('2d').getImageData(455,329,60,11).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]<100)n++;return n};window.emptyInk=fieldInk()"
+    },
+    {
+      "key": "d"
+    },
+    {
+      "key": "e"
+    },
+    {
+      "key": "m"
+    },
+    {
+      "key": "o"
+    },
+    {
+      "until": "fieldInk()>emptyInk+12"
+    },
+    {
+      "eval": "document.querySelector('#remote-close').click()"
+    },
+    {
+      "until": "!document.querySelector('#remote').open && document.querySelector('#remote-frame').getContext('2d').getImageData(0,0,1,1).data[3]===0"
+    }
+  ],
+  "scanQR": true
+}

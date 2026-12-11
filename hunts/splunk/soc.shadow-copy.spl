@@ -1,0 +1,7 @@
+# id: soc.shadow-copy
+# title: Shadow copy deletion
+# tactics: impact
+# techniques: T1490
+# columns: _time Time | host:host Host | user:user User | process:process Process | parent:process Parent | command_line Command line
+$base:processes$ (CommandLine="*vssadmin*delete*shadows*" OR command_line="*vssadmin*delete*shadows*" OR CommandLine="*wmic*shadowcopy*delete*" OR command_line="*wmic*shadowcopy*delete*" OR CommandLine="*wbadmin*delete*catalog*" OR command_line="*wbadmin*delete*catalog*" OR CommandLine="*bcdedit*recoveryenabled*no*" OR command_line="*bcdedit*recoveryenabled*no*")
+| eval host=coalesce(dvc, Computer, host), user=coalesce(user, User), process=coalesce(process_name, Image, New_Process_Name), parent=coalesce(parent_process_name, ParentImage, Creator_Process_Name), command_line=coalesce(command_line, CommandLine, Process_Command_Line)

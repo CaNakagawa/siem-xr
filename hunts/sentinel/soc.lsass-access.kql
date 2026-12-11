@@ -1,0 +1,12 @@
+// id: soc.lsass-access
+// title: LSASS memory access tools
+// tactics: credential-access
+// techniques: T1003.001
+// columns: time Time | host:host Host | user:user User | process:process Process | parent:process Parent | command_line Command line
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| where command_line has "lsass" and (command_line has_any ("minidump", "-ma ", "sekurlsa") or process endswith "\\procdump.exe" or process endswith "\\procdump64.exe")
+| project time, host, user, process, parent, command_line
+| order by time desc

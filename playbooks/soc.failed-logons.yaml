@@ -1,0 +1,45 @@
+# Example playbook: shipped with SIEM XR to show the format (docs/PLAYBOOKS.md).
+# Copy it into your own folder or content repository and adapt it; a playbook with the same id
+# there replaces this one.
+id: soc.failed-logons
+title: Brute force and password spraying
+version: 1
+description: >
+  Many failed sign-ins from one source or against one account. Find out whether any attempt
+  succeeded, contain the account if it did, and record the conclusion.
+author: SIEM XR example
+triggers:
+  rules: [brute force, password spray, failed logon, failed sign-in, multiple failed]
+  techniques: [T1110]
+  hunts: [soc.failed-logons]
+steps:
+  - id: scope
+    hunt: soc.failed-logons
+    title: See every failed sign-in in the period
+    help: Note the source addresses and the accounts that were tried.
+  - id: account-logons
+    hunt: user.logons
+    title: Sign-ins of the targeted account
+    help: Choose the account named in the alert. Look for a success right after the failures.
+  - id: success
+    ask: Did any sign-in succeed after the failures?
+    options:
+      - { label: Yes, next: source-logons }
+      - { label: No, next: block-source }
+  - id: source-logons
+    hunt: ip.logons
+    title: Everything the source address signed in to
+    help: A success from the attacking address means the account is compromised.
+  - id: contain
+    action: Disable the account, end its sessions and reset its password (in your identity system).
+    title: Contain the account
+  - id: hosts
+    hunt: user.hosts
+    title: Hosts the account used after the success
+    next: conclusion
+  - id: block-source
+    action: Block the source address at the firewall or VPN if it is external, or find the host if it is internal.
+    title: Block or locate the source
+  - id: conclusion
+    note: Write the conclusion (compromised or not, what was contained, what is left to do).
+    conclusion: true

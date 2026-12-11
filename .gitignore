@@ -1,0 +1,28 @@
+.env
+data/
+node_modules/
+*.pem
+*.key
+*.crt
+dist/
+certs/
+.env.bak*
+.package-deny
+*.log
+# Vim swap files (.swp, then .swo ... .swa); a swap of .env holds its contents
+.*.sw[a-p]
+.env.*
+!.env.example
+*.p12
+*.pfx
+# Local tools and private state
+.idea/
+.vscode/
+.ssh/
+.aws/
+.npmrc
+.netrc
+*.kdbx
+*.sqlite
+*.sqlite3
+.DS_Store

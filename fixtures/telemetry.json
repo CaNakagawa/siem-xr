@@ -1,0 +1,563 @@
+{
+ "description": "Synthetic endpoint, sign-in, and network telemetry that matches fixtures/alerts.json, for hunting without a SIEM. Invented names, documentation address ranges (RFC 5737), .test domains, harmless digests. offsetMinutes is relative to the moment the gateway starts.",
+ "processes": [
+  {
+   "offsetMinutes": -240,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 1200,
+   "ppid": 880,
+   "process": "explorer.exe",
+   "parent": "userinit.exe",
+   "commandLine": "C:\\Windows\\explorer.exe"
+  },
+  {
+   "offsetMinutes": -180,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 2310,
+   "ppid": 1200,
+   "process": "OUTLOOK.EXE",
+   "parent": "explorer.exe",
+   "commandLine": "\"C:\\Program Files\\Microsoft Office\\OUTLOOK.EXE\""
+  },
+  {
+   "offsetMinutes": -170,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 2560,
+   "ppid": 1200,
+   "process": "ms-teams.exe",
+   "parent": "explorer.exe",
+   "commandLine": "ms-teams.exe --system-initiated"
+  },
+  {
+   "offsetMinutes": -95,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 4120,
+   "ppid": 2310,
+   "process": "WINWORD.EXE",
+   "parent": "OUTLOOK.EXE",
+   "commandLine": "WINWORD.EXE /n C:\\Users\\ana.lima\\Downloads\\invoice_2026.docm",
+   "hash": "5492006ee2a7eeed15186a70bc6d2157687c3d79b0f065f32099b94e680e47dc"
+  },
+  {
+   "offsetMinutes": -93,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 4388,
+   "ppid": 4120,
+   "process": "powershell.exe",
+   "parent": "WINWORD.EXE",
+   "commandLine": "powershell.exe -nop -w hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQ==",
+   "hash": "ab82ba2a6c46ff5a2f3535aef8351f3afabbd9e8a3764ab3fcdb7c22e2b0d850"
+  },
+  {
+   "offsetMinutes": -91,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 4501,
+   "ppid": 4388,
+   "process": "whoami.exe",
+   "parent": "powershell.exe",
+   "commandLine": "whoami /all"
+  },
+  {
+   "offsetMinutes": -90,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 4530,
+   "ppid": 4388,
+   "process": "nltest.exe",
+   "parent": "powershell.exe",
+   "commandLine": "nltest /dclist:corp.example.test"
+  },
+  {
+   "offsetMinutes": -89,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 4544,
+   "ppid": 4388,
+   "process": "net.exe",
+   "parent": "powershell.exe",
+   "commandLine": "net group \"domain admins\" /domain"
+  },
+  {
+   "offsetMinutes": -80,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 4920,
+   "ppid": 4388,
+   "process": "schtasks.exe",
+   "parent": "powershell.exe",
+   "commandLine": "schtasks /create /sc minute /mo 30 /tn \"OneDrive Updater\" /tr \"powershell -w hidden -f C:\\Users\\Public\\upd.ps1\""
+  },
+  {
+   "offsetMinutes": -70,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 5012,
+   "ppid": 4388,
+   "process": "rundll32.exe",
+   "parent": "powershell.exe",
+   "commandLine": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 712 C:\\Users\\Public\\d.bin full",
+   "hash": "4636761da90400a53db1d2a316abfc023a2f9de357ea858271ea8ae28fa0885b"
+  },
+  {
+   "offsetMinutes": -62,
+   "host": "WS-FIN-07",
+   "user": "ana.lima@example.test",
+   "pid": 5120,
+   "ppid": 4388,
+   "process": "net.exe",
+   "parent": "powershell.exe",
+   "commandLine": "net use \\\\SRV-FILE-01\\C$ /user:CORP\\svc-backup"
+  },
+  {
+   "offsetMinutes": -300,
+   "host": "SRV-FILE-01",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "pid": 640,
+   "ppid": 520,
+   "process": "services.exe",
+   "parent": "wininit.exe",
+   "commandLine": "C:\\Windows\\system32\\services.exe"
+  },
+  {
+   "offsetMinutes": -299,
+   "host": "SRV-FILE-01",
+   "user": "NT AUTHORITY\\SYSTEM",
+   "pid": 812,
+   "ppid": 640,
+   "process": "svchost.exe",
+   "parent": "services.exe",
+   "commandLine": "svchost.exe -k netsvcs"
+  },
+  {
+   "offsetMinutes": -60,
+   "host": "SRV-FILE-01",
+   "user": "CORP\\svc-backup",
+   "pid": 7210,
+   "ppid": 640,
+   "process": "updsvc.exe",
+   "parent": "services.exe",
+   "commandLine": "C:\\Windows\\Temp\\updsvc.exe -service",
+   "hash": "3563c88ff4ccadce7a9a565c6be7640655b7b3e0c2ce82fbaeca5b4adf14dc4b"
+  },
+  {
+   "offsetMinutes": -42,
+   "host": "SRV-FILE-01",
+   "user": "CORP\\svc-backup",
+   "pid": 7290,
+   "ppid": 7210,
+   "process": "cmd.exe",
+   "parent": "updsvc.exe",
+   "commandLine": "cmd.exe /c \"vssadmin delete shadows /all /quiet\""
+  },
+  {
+   "offsetMinutes": -38,
+   "host": "SRV-FILE-01",
+   "user": "CORP\\svc-backup",
+   "pid": 7301,
+   "ppid": 7290,
+   "process": "vssadmin.exe",
+   "parent": "cmd.exe",
+   "commandLine": "vssadmin delete shadows /all /quiet"
+  },
+  {
+   "offsetMinutes": -40,
+   "host": "SRV-FILE-01",
+   "user": "CORP\\svc-backup",
+   "pid": 7330,
+   "ppid": 7210,
+   "process": "updsvc.exe",
+   "parent": "updsvc.exe",
+   "commandLine": "updsvc.exe --encrypt D:\\Shares\\Finance --ext .lockd",
+   "hash": "3563c88ff4ccadce7a9a565c6be7640655b7b3e0c2ce82fbaeca5b4adf14dc4b"
+  },
+  {
+   "offsetMinutes": -200,
+   "host": "WS-HR-02",
+   "user": "maria.souza@example.test",
+   "pid": 3300,
+   "ppid": 2980,
+   "process": "explorer.exe",
+   "parent": "userinit.exe",
+   "commandLine": "C:\\Windows\\explorer.exe"
+  },
+  {
+   "offsetMinutes": -150,
+   "host": "WS-HR-02",
+   "user": "maria.souza@example.test",
+   "pid": 3420,
+   "ppid": 3300,
+   "process": "chrome.exe",
+   "parent": "explorer.exe",
+   "commandLine": "chrome.exe --profile-directory=Default"
+  },
+  {
+   "offsetMinutes": -12,
+   "host": "WS-HR-02",
+   "user": "maria.souza@example.test",
+   "pid": 3988,
+   "ppid": 3300,
+   "process": "cmd.exe",
+   "parent": "explorer.exe",
+   "commandLine": "cmd.exe"
+  },
+  {
+   "offsetMinutes": -10,
+   "host": "WS-HR-02",
+   "user": "maria.souza@example.test",
+   "pid": 4011,
+   "ppid": 3988,
+   "process": "nmap.exe",
+   "parent": "cmd.exe",
+   "commandLine": "nmap -sS -p 22,135,445,3389 10.20.0.0/16"
+  }
+ ],
+ "connections": [
+  {
+   "offsetMinutes": -92,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -88,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -84,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -80,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -76,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -72,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -68,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 48210,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -64,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -60,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "203.0.113.45",
+   "destPort": 443,
+   "process": "powershell.exe",
+   "bytesOut": 1400,
+   "domain": "cdn-update.example.test"
+  },
+  {
+   "offsetMinutes": -170,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "10.20.1.10",
+   "destPort": 443,
+   "process": "OUTLOOK.EXE",
+   "bytesOut": 8000,
+   "domain": "webmail.corp.example.test"
+  },
+  {
+   "offsetMinutes": -90,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "10.20.0.5",
+   "destPort": 389,
+   "process": "nltest.exe",
+   "bytesOut": 2000
+  },
+  {
+   "offsetMinutes": -62,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "10.20.0.15",
+   "destPort": 445,
+   "process": "net.exe",
+   "bytesOut": 2000
+  },
+  {
+   "offsetMinutes": -61,
+   "host": "WS-FIN-07",
+   "srcIp": "10.20.4.37",
+   "destIp": "10.20.0.15",
+   "destPort": 135,
+   "process": "powershell.exe",
+   "bytesOut": 2000
+  },
+  {
+   "offsetMinutes": -58,
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.0.15",
+   "destIp": "10.20.0.5",
+   "destPort": 88,
+   "process": "lsass.exe",
+   "bytesOut": 2000
+  },
+  {
+   "offsetMinutes": -10,
+   "host": "WS-HR-02",
+   "srcIp": "10.20.6.12",
+   "destIp": "10.20.0.15",
+   "destPort": 445,
+   "process": "nmap.exe",
+   "bytesOut": 60
+  },
+  {
+   "offsetMinutes": -10,
+   "host": "WS-HR-02",
+   "srcIp": "10.20.6.12",
+   "destIp": "10.20.4.37",
+   "destPort": 3389,
+   "process": "nmap.exe",
+   "bytesOut": 60
+  },
+  {
+   "offsetMinutes": -10,
+   "host": "WS-HR-02",
+   "srcIp": "10.20.6.12",
+   "destIp": "10.20.0.5",
+   "destPort": 22,
+   "process": "nmap.exe",
+   "bytesOut": 60
+  },
+  {
+   "offsetMinutes": -9,
+   "host": "WS-HR-02",
+   "srcIp": "10.20.6.12",
+   "destIp": "10.20.0.15",
+   "destPort": 135,
+   "process": "nmap.exe",
+   "bytesOut": 60
+  },
+  {
+   "offsetMinutes": -150,
+   "host": "WS-HR-02",
+   "srcIp": "10.20.6.12",
+   "destIp": "192.0.2.80",
+   "destPort": 443,
+   "process": "chrome.exe",
+   "bytesOut": 3200,
+   "domain": "intranet-news.example.test"
+  }
+ ],
+ "logons": [
+  {
+   "offsetMinutes": -240,
+   "user": "ana.lima@example.test",
+   "host": "WS-FIN-07",
+   "srcIp": "127.0.0.1",
+   "result": "success",
+   "logonType": "interactive"
+  },
+  {
+   "offsetMinutes": -200,
+   "user": "maria.souza@example.test",
+   "host": "WS-HR-02",
+   "srcIp": "127.0.0.1",
+   "result": "success",
+   "logonType": "interactive"
+  },
+  {
+   "offsetMinutes": -66,
+   "user": "CORP\\administrator",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "failure",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -65,
+   "user": "CORP\\administrator",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "failure",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -65,
+   "user": "CORP\\administrator",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "failure",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -64,
+   "user": "CORP\\administrator",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "failure",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -63,
+   "user": "CORP\\administrator",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "failure",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -63,
+   "user": "CORP\\backupadmin",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "failure",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -62,
+   "user": "CORP\\svc-backup",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "failure",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -62,
+   "user": "CORP\\svc-backup",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "success",
+   "logonType": "network"
+  },
+  {
+   "offsetMinutes": -55,
+   "user": "CORP\\svc-backup",
+   "host": "SRV-FILE-01",
+   "srcIp": "10.20.4.37",
+   "result": "success",
+   "logonType": "interactive"
+  },
+  {
+   "offsetMinutes": -30,
+   "user": "ana.lima@example.test",
+   "host": "WEBMAIL",
+   "srcIp": "198.51.100.23",
+   "result": "success",
+   "logonType": "web"
+  },
+  {
+   "offsetMinutes": -34,
+   "user": "ana.lima@example.test",
+   "host": "WEBMAIL",
+   "srcIp": "198.51.100.23",
+   "result": "failure",
+   "logonType": "web"
+  },
+  {
+   "offsetMinutes": -33,
+   "user": "ana.lima@example.test",
+   "host": "WEBMAIL",
+   "srcIp": "198.51.100.23",
+   "result": "failure",
+   "logonType": "web"
+  },
+  {
+   "offsetMinutes": -33,
+   "user": "ana.lima@example.test",
+   "host": "WEBMAIL",
+   "srcIp": "198.51.100.23",
+   "result": "failure",
+   "logonType": "web"
+  }
+ ],
+ "devices": [
+  {
+   "host": "WS-FIN-07",
+   "ip": "10.20.4.37",
+   "os": "Windows 11 23H2",
+   "owner": "ana.lima@example.test",
+   "role": "Finance workstation"
+  },
+  {
+   "host": "SRV-FILE-01",
+   "ip": "10.20.0.15",
+   "os": "Windows Server 2022",
+   "owner": "CORP\\svc-backup",
+   "role": "File server (Finance share)"
+  },
+  {
+   "host": "WS-HR-02",
+   "ip": "10.20.6.12",
+   "os": "Windows 11 23H2",
+   "owner": "maria.souza@example.test",
+   "role": "HR workstation"
+  },
+  {
+   "host": "DC-01",
+   "ip": "10.20.0.5",
+   "os": "Windows Server 2022",
+   "owner": "CORP\\domain-admins",
+   "role": "Domain controller"
+  },
+  {
+   "host": "WEBMAIL",
+   "ip": "10.20.1.10",
+   "os": "Ubuntu 24.04",
+   "owner": "CORP\\it-ops",
+   "role": "Webmail gateway"
+  }
+ ]
+}

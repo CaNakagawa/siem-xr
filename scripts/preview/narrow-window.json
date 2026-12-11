@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "click": [
+        240,
+        200
+      ]
+    },
+    {
+      "until": "!document.querySelector(\"#inspector\").hidden"
+    },
+    {
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "narrow-window"
+    }
+  ]
+}

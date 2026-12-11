@@ -1,0 +1,18 @@
+{
+  "steps": [
+    { "wait": 1800 },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.look(-0.62);return {pads:[...d.floorPads.pads.values()].filter(p=>p.visible).map(p=>p.userData.window)}})()", "report": "visible floor areas" },
+    { "wait": 600 },
+    { "screenshot": "floor-areas" },
+    { "eval": "(()=>{const d=window.siemxrDebug;const pad=d.floorPads.pads.get('detail');const V=pad.position.constructor;const g=d.gestures.grabFor(pad);const root=d.windowRoots.detail;const before=root.getWorldPosition(new V());const o=d.camera().getWorldPosition(new V());const start=pad.position.clone();const ray=d.gestures.raycaster.ray;ray.origin.copy(o);ray.direction.copy(start.clone().sub(o).normalize());g.drag(null,null,{start});const target=start.clone();target.x+=0.8;target.z+=0.3;ray.direction.copy(target.sub(o).normalize());g.drag(null,null,{start});const after=root.getWorldPosition(new V());return {dx:+(after.x-before.x).toFixed(3),dy:+(after.y-before.y).toFixed(3),dz:+(after.z-before.z).toFixed(3)}})()", "report": "floor drag moved detail by" },
+    { "wait": 600 },
+    { "screenshot": "floor-area-dragged" },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.look(-0.08);d.setDials(true);d.dialStep(1);const a=d.dials.focus?.object.userData.kind;d.dialStep(1);d.dialStep(1);return {first:a,now:d.dials.focus?.object.userData.kind,entries:d.focusEntries().length}})()", "report": "dial focus" },
+    { "wait": 700 },
+    { "screenshot": "dial-focus" },
+    { "eval": "(()=>{const d=window.siemxrDebug;const list=d.focusEntries();const node=list.find(e=>e.object.userData.kind==='node');if(!node)return 'no node in view';d.dials.focus=node;d.dialMenu(1);return {menu:d.dials.focus?.region?'option focused':'none',options:d.focusEntries().length}})()", "report": "left wrist menu" },
+    { "wait": 900 },
+    { "screenshot": "dial-node-menu" },
+    { "eval": "(()=>{const d=window.siemxrDebug;d.dialStep(1);d.dialMenu(-1);return {closed:!d.focusEntries().some(e=>e.region)}})()", "report": "left wrist close" }
+  ]
+}

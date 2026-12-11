@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {
+      "key": "m"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "menu"
+    }
+  ]
+}

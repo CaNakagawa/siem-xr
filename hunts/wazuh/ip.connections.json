@@ -1,0 +1,132 @@
+{
+  "id": "ip.connections",
+  "title": "Connections",
+  "indicator": "ip",
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "agent.name",
+        "data.win.system.computer"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "data.win.eventdata.sourceIp",
+        "data.srcip"
+      ],
+      "label": "Source",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "data.win.eventdata.destinationIp",
+        "data.dstip"
+      ],
+      "label": "Destination",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "data.win.eventdata.destinationPort",
+        "data.dstport"
+      ],
+      "label": "Port"
+    },
+    {
+      "field": [
+        "data.win.eventdata.queryName"
+      ],
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "field": [
+        "data.win.eventdata.image"
+      ],
+      "label": "Process",
+      "type": "process"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "term": {
+                        "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational"
+                      }
+                    },
+                    {
+                      "terms": {
+                        "data.win.system.eventID": [
+                          "3",
+                          "22"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "exists": {
+                  "field": "data.dstip"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "data.win.eventdata.sourceIp": {
+                    "value": "$ip$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.srcip": {
+                    "value": "$ip$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.win.eventdata.destinationIp": {
+                    "value": "$ip$",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "data.dstip": {
+                    "value": "$ip$",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "shell": "unreachable",
+  "steps": [
+    {
+      "wait": 300
+    },
+    {
+      "screenshot": "unreachable"
+    }
+  ]
+}

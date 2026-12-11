@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "immersion": 0
+  },
+  "steps": [
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "immersion-0"
+    }
+  ]
+}

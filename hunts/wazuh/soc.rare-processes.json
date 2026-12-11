@@ -1,0 +1,110 @@
+{
+  "id": "soc.rare-processes",
+  "title": "Rare processes (fewest runs)",
+  "tactics": [
+    "execution"
+  ],
+  "techniques": [
+    "T1204"
+  ],
+  "columns": [
+    {
+      "field": "process",
+      "label": "Process",
+      "type": "process"
+    },
+    {
+      "field": "hosts",
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": "users",
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": "count",
+      "label": "Runs"
+    },
+    {
+      "field": "last",
+      "label": "Last"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "term": {
+                        "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational"
+                      }
+                    },
+                    {
+                      "term": {
+                        "data.win.system.eventID": "1"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "term": {
+                  "data.win.system.eventID": "4688"
+                }
+              },
+              {
+                "exists": {
+                  "field": "data.audit.exe"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "process": {
+      "terms": {
+        "field": "data.win.eventdata.image",
+        "size": 50,
+        "order": {
+          "_count": "asc"
+        }
+      },
+      "aggs": {
+        "hosts": {
+          "terms": {
+            "field": "agent.name",
+            "size": 5
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "users": {
+          "terms": {
+            "field": "data.win.eventdata.user",
+            "size": 5
+          },
+          "meta": {
+            "list": true
+          }
+        },
+        "last": {
+          "max": {
+            "field": "@timestamp"
+          }
+        }
+      }
+    }
+  }
+}

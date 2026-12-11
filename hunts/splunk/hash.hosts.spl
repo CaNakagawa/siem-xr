@@ -1,0 +1,6 @@
+# id: hash.hosts
+# title: Hosts with this hash
+# indicator: hash
+# columns: _time Time | host:host Host | user:user User | process:process Process | command_line Command line
+$base:processes$ (process_hash=$hash$ OR sha256=$hash$ OR hash=$hash$ OR Hashes=$hash:contains$)
+| eval host=coalesce(dvc, Computer, host), user=coalesce(user, User), process=coalesce(process_name, Image, New_Process_Name), parent=coalesce(parent_process_name, ParentImage, Creator_Process_Name), command_line=coalesce(command_line, CommandLine, Process_Command_Line)

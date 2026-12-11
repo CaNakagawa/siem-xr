@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "wait": 1800
+    },
+    {
+      "eval": "(()=>{const d=window.siemxrDebug;d.setDials(true);d.dials.focus=null;d.look(-0.08,0);const seen=[];for(let i=0;i<8;i++){d.dialStep(1);seen.push(d.dials.focus?.group);}return {groups:[...new Set(seen)],scope:d.dials.scope,inView:[...new Set(d.focusEntries().map(e=>e.group))]}})()",
+      "report": "eight right-wrist steps stay in one window"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "screenshot": "dial-scope-first"
+    },
+    {
+      "eval": "(()=>{const d=window.siemxrDebug;const g=d.focusEntries().filter(e=>e.group==='graph').sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y))[0];if(!g)return 'no graph item';window.__before=d.dials.focus.group;const V=d.camera().position.constructor;const p=g.object.getWorldPosition(new V()),o=d.camera().getWorldPosition(new V());const v=p.sub(o);d.look(Math.atan2(v.y,Math.hypot(v.x,v.z)),Math.atan2(-v.x,-v.z));return 'looking at a graph item'})()",
+      "report": "turn the head"
+    },
+    {
+      "wait": 500
+    },
+    {
+      "eval": "(()=>{const d=window.siemxrDebug;const near=g=>{const r=d.focusEntries().filter(e=>e.group===g).map(e=>Math.hypot(e.x,e.y));return r.length?+Math.min(...r).toFixed(2):null};const n={graph:near('graph'),alerts:near('alerts')};d.dialStep(1);const a=d.dials.focus?.group;d.dialStep(1);d.dialStep(1);return {n,before:window.__before,after:a,afterThreeSteps:d.dials.focus?.group,scope:d.dials.scope}})()",
+      "report": "looking at another window moves the dial there"
+    },
+    {
+      "wait": 400
+    },
+    {
+      "screenshot": "dial-scope-switched"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "soc.encoded-powershell",
+  "title": "Encoded PowerShell",
+  "tactics": [
+    "execution"
+  ],
+  "techniques": [
+    "T1059.001",
+    "T1027"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "host.name"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "user.name"
+      ],
+      "label": "User",
+      "type": "user"
+    },
+    {
+      "field": [
+        "process.parent.name"
+      ],
+      "label": "Parent",
+      "type": "process"
+    },
+    {
+      "field": [
+        "process.command_line"
+      ],
+      "label": "Command line"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.category": "process"
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "term": {
+                  "process.name": {
+                    "value": "powershell.exe",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "term": {
+                  "process.name": {
+                    "value": "pwsh.exe",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "should": [
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "* -e *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "* -en *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "* -enc *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "* -enco*",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "* -ec *",
+                    "case_insensitive": true
+                  }
+                }
+              },
+              {
+                "wildcard": {
+                  "process.command_line": {
+                    "value": "* -encodedcommand *",
+                    "case_insensitive": true
+                  }
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        }
+      ]
+    }
+  }
+}

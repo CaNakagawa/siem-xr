@@ -1,0 +1,11 @@
+// id: process.connections
+// title: Connections made by this process
+// indicator: process
+// columns: time Time | host:host Host | dest_ip:ip Destination | dest_port Port | domain:domain Domain
+let connections = union isfuzzy=true
+  (DeviceNetworkEvents | project time=TimeGenerated, host=DeviceName, src_ip=LocalIP, dest_ip=RemoteIP, dest_port=tostring(RemotePort), domain=RemoteUrl, process=InitiatingProcessFileName),
+  (CommonSecurityLog | project time=TimeGenerated, host=DeviceName, src_ip=SourceIP, dest_ip=DestinationIP, dest_port=tostring(DestinationPort), domain=DestinationHostName, process="");
+connections
+| where process =~ $process$
+| project time, host, dest_ip, dest_port, domain
+| order by time desc

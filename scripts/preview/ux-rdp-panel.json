@@ -1,0 +1,62 @@
+{
+  "desktopTest": "fixture",
+  "steps": [
+    {
+      "eval": "document.querySelector('#open-desktop').click()"
+    },
+    {
+      "until": "!document.querySelector('#remote-connect').hidden"
+    },
+    {
+      "screenshot": "connect"
+    },
+    {
+      "eval": "document.querySelector('#remote-connect').click()"
+    },
+    {
+      "until": "!document.querySelector('#remote-frame').hidden && document.activeElement.id==='remote-frame'"
+    },
+    {
+      "eval": "window.samplePixel=()=>document.querySelector('#remote-frame').getContext('2d').getImageData(500,320,1,1).data[0];if(samplePixel()!==45)throw Error('Missing fixture image')"
+    },
+    {
+      "key": "a"
+    },
+    {
+      "until": "samplePixel()===86"
+    },
+    {
+      "size": [
+        390,
+        844
+      ]
+    },
+    {
+      "until": "document.querySelector('#remote-close').getBoundingClientRect().right<=innerWidth"
+    },
+    {
+      "screenshot": "connected-narrow-fixture"
+    },
+    {
+      "eval": "document.querySelector('#remote-close').click()"
+    },
+    {
+      "until": "!document.querySelector('#remote').open && samplePixel()===0"
+    },
+    {
+      "eval": "document.querySelector('#enter-xr').click()"
+    },
+    {
+      "size": [
+        1000,
+        600
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "room-controls"
+    }
+  ]
+}

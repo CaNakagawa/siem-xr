@@ -1,0 +1,20 @@
+{
+  "desktopTest": "restricted",
+  "steps": [
+    {
+      "eval": "document.querySelector('#open-desktop').click()"
+    },
+    {
+      "until": "document.querySelector('#remote-status').textContent.includes('RDP-enabled')"
+    },
+    {
+      "screenshot": "permission"
+    },
+    {
+      "eval": "document.querySelector('#remote-close').click()"
+    },
+    {
+      "until": "!document.querySelector('#remote').open"
+    }
+  ]
+}

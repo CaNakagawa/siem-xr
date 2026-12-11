@@ -1,0 +1,10 @@
+{
+  "steps": [
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "room"
+    }
+  ]
+}

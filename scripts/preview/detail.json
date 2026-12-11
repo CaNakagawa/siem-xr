@@ -1,0 +1,26 @@
+{
+  "steps": [
+    {
+      "click": [
+        240,
+        200
+      ]
+    },
+    {
+      "until": "!document.querySelector(\"#inspector\").hidden"
+    },
+    {
+      "wheel": [
+        720,
+        350,
+        -80
+      ]
+    },
+    {
+      "wait": 500
+    },
+    {
+      "screenshot": "detail"
+    }
+  ]
+}

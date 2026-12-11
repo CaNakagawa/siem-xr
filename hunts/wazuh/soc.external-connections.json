@@ -1,0 +1,442 @@
+{
+  "id": "soc.external-connections",
+  "title": "Outbound to external addresses",
+  "tactics": [
+    "command-and-control"
+  ],
+  "techniques": [
+    "T1071"
+  ],
+  "columns": [
+    {
+      "field": "@timestamp",
+      "label": "Time"
+    },
+    {
+      "field": [
+        "agent.name",
+        "data.win.system.computer"
+      ],
+      "label": "Host",
+      "type": "host"
+    },
+    {
+      "field": [
+        "data.win.eventdata.destinationIp",
+        "data.dstip"
+      ],
+      "label": "Destination",
+      "type": "ip"
+    },
+    {
+      "field": [
+        "data.win.eventdata.destinationPort",
+        "data.dstport"
+      ],
+      "label": "Port"
+    },
+    {
+      "field": [
+        "data.win.eventdata.queryName"
+      ],
+      "label": "Domain",
+      "type": "domain"
+    },
+    {
+      "field": [
+        "data.win.eventdata.image"
+      ],
+      "label": "Process",
+      "type": "process"
+    }
+  ],
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "bool": {
+            "should": [
+              {
+                "bool": {
+                  "filter": [
+                    {
+                      "term": {
+                        "data.win.system.channel": "Microsoft-Windows-Sysmon/Operational"
+                      }
+                    },
+                    {
+                      "terms": {
+                        "data.win.system.eventID": [
+                          "3",
+                          "22"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "exists": {
+                  "field": "data.dstip"
+                }
+              }
+            ],
+            "minimum_should_match": 1
+          }
+        },
+        {
+          "bool": {
+            "filter": [
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "exists": {
+                        "field": "data.win.eventdata.destinationIp"
+                      }
+                    },
+                    {
+                      "exists": {
+                        "field": "data.dstip"
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ],
+            "must_not": [
+              {
+                "bool": {
+                  "should": [
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "10.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "127.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "192.168.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "169.254.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.16.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.17.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.18.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.19.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.20.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.21.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.22.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.23.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.24.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.25.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.26.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.27.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.28.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.29.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.30.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.win.eventdata.destinationIp": {
+                          "value": "172.31.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "10.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "127.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "192.168.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "169.254.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.16.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.17.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.18.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.19.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.20.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.21.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.22.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.23.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.24.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.25.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.26.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.27.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.28.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.29.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.30.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    },
+                    {
+                      "wildcard": {
+                        "data.dstip": {
+                          "value": "172.31.*",
+                          "case_insensitive": true
+                        }
+                      }
+                    }
+                  ],
+                  "minimum_should_match": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

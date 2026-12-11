@@ -1,0 +1,7 @@
+# id: soc.scheduled-tasks
+# title: Scheduled tasks created
+# tactics: persistence
+# techniques: T1053.005
+# columns: _time Time | host:host Host | user:user User | parent:process Parent | command_line Command line
+$base:processes$ (process_name="schtasks.exe" OR Image="*\\schtasks.exe") (CommandLine="*/create*" OR command_line="*/create*")
+| eval host=coalesce(dvc, Computer, host), user=coalesce(user, User), process=coalesce(process_name, Image, New_Process_Name), parent=coalesce(parent_process_name, ParentImage, Creator_Process_Name), command_line=coalesce(command_line, CommandLine, Process_Command_Line)

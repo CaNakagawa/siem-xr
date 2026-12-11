@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "ring": true
+  },
+  "steps": [
+    {
+      "drag": [
+        520,
+        480,
+        520,
+        385
+      ]
+    },
+    {
+      "wait": 300
+    },
+    {
+      "screenshot": "ring"
+    }
+  ]
+}

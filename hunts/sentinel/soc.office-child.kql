@@ -1,0 +1,13 @@
+// id: soc.office-child
+// title: Office apps starting shells
+// tactics: execution
+// techniques: T1204.002,T1059
+// columns: time Time | host:host Host | user:user User | parent:process Parent | process:process Process | command_line Command line
+let procs = union isfuzzy=true
+  (SecurityEvent | where EventID == 4688 | project time=TimeGenerated, host=Computer, user=SubjectUserName, process=NewProcessName, parent=ParentProcessName, command_line=CommandLine, hash=""),
+  (DeviceProcessEvents | project time=TimeGenerated, host=DeviceName, user=AccountName, process=FolderPath, parent=InitiatingProcessFileName, command_line=ProcessCommandLine, hash=SHA256);
+procs
+| where parent has_any ("winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe")
+| where process has_any ("cmd.exe", "powershell.exe", "pwsh.exe", "wscript.exe", "cscript.exe", "mshta.exe", "rundll32.exe", "regsvr32.exe")
+| project time, host, user, parent, process, command_line
+| order by time desc

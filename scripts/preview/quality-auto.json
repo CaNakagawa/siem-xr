@@ -1,0 +1,13 @@
+{
+  "settings": {
+    "effects": "Auto"
+  },
+  "steps": [
+    {
+      "wait": 750
+    },
+    {
+      "screenshot": "quality-auto"
+    }
+  ]
+}
